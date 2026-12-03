@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { AlertTriangle, CalendarCheck, Check } from "lucide-react";
 
 import { SiteHeader } from "@/components/site/site-header";
@@ -80,6 +80,7 @@ function BookPage() {
 
 function BookingGate() {
   const { ready, signedIn, snapshot, error, refresh } = useAccount();
+  const location = useLocation();
   if (!ready)
     return (
       <p className="text-muted-foreground" role="status">
@@ -89,7 +90,7 @@ function BookingGate() {
   if (!signedIn)
     return (
       <SignIn
-        returnTo="/book"
+        returnTo={location.href}
         intro="Sign in to book — it takes a moment, and the same account works in the Drive Precise app, where you'll see your booking, report and any quote."
       />
     );

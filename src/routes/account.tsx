@@ -75,7 +75,7 @@ function AccountShell() {
     return (
       <div className="shell py-14">
         <h1 className="mb-6 text-3xl">Your account</h1>
-        <SignIn returnTo={location.pathname} />
+        <SignIn returnTo={location.href} />
       </div>
     );
   if (!snapshot) {

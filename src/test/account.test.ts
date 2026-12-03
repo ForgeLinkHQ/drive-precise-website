@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { dayLabel, dueLabel, selfBookableService } from "@/lib/account/booking";
 import { CUSTOMER_API_VERSION } from "@/lib/account/contract";
-import { coreTarget } from "@/lib/account/core";
+import { coreTarget, safeReturnPath } from "@/lib/account/core";
 import { inviteLink, referralFromSearch } from "@/lib/account/referral";
 import {
   androidAssetLinks,
@@ -227,5 +227,20 @@ describe("app links (/.well-known)", () => {
     expect(links?.[0]).toMatchObject({
       target: { package_name: "uk.co.driveprecise.app", sha256_cert_fingerprints: [FP, FP] },
     });
+  });
+});
+
+describe("returning from Google or Apple sign-in", () => {
+  it("lands on the same page with its query, so a referral code or chosen service survives", () => {
+    expect(safeReturnPath("/account/club?ref=GARY-7KQ2")).toBe("/account/club?ref=GARY-7KQ2");
+    expect(safeReturnPath("/book?service=vehicle-health-check")).toBe(
+      "/book?service=vehicle-health-check",
+    );
+  });
+
+  it("never sends the customer to another site", () => {
+    expect(safeReturnPath("//evil.example/account")).toBe("/account");
+    expect(safeReturnPath("/\\evil.example")).toBe("/account");
+    expect(safeReturnPath("https://evil.example")).toBe("/account");
   });
 });

@@ -7,7 +7,7 @@ import {
   type CustomerSnapshot,
   type PublicSnapshot,
 } from "./contract";
-import { coreAuthConfig } from "./core";
+import { coreAuthConfig, safeReturnPath } from "./core";
 
 /**
  * The customer side of the Control Centre, in the browser.
@@ -152,7 +152,7 @@ export async function signInWith(provider: "google" | "apple", returnTo: string)
   if (!auth) throw new AccountError(503, "accounts_off", "Accounts are not available right now.");
   const { error } = await auth.auth.signInWithOAuth({
     provider,
-    options: { redirectTo: `${window.location.origin}${returnTo}` },
+    options: { redirectTo: `${window.location.origin}${safeReturnPath(returnTo)}` },
   });
   if (error) throw new AccountError(400, "oauth", error.message);
 }

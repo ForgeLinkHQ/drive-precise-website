@@ -3,6 +3,8 @@ import { act, fetchAccount, useCoreSession } from "@/lib/account/client";
 import type { CustomerAction, CustomerSnapshot } from "@/lib/account/contract";
 import { AccountContext } from "./use-account";
 
+const ACCOUNT_REFRESH_MS = 60_000;
+
 export function AccountProvider({ children }: { children: ReactNode }) {
   const { session, ready } = useCoreSession();
   const [snapshot, setSnapshot] = useState<CustomerSnapshot | null>(null);
@@ -25,6 +27,28 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (session) void refresh();
     else setSnapshot(null);
   }, [session, refresh]);
+
+  // Drive Precise confirms, moves and sets "on the way" from the Control Centre, so an open
+  // page picks those up: when the tab comes back into view, and every minute while it is in view.
+  useEffect(() => {
+    if (!session) return;
+    const quiet = () => {
+      void fetchAccount()
+        .then((next) => setSnapshot(next))
+        .catch(() => undefined);
+    };
+    const onVisible = () => {
+      if (document.visibilityState === "visible") quiet();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") quiet();
+    }, ACCOUNT_REFRESH_MS);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
+    };
+  }, [session]);
 
   const run = useCallback(
     async <T extends Record<string, unknown>>(action: CustomerAction): Promise<T> => {

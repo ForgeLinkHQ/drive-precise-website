@@ -61,3 +61,13 @@ export function coreConfigurationIssues(): string[] {
     );
   return issues;
 }
+
+/**
+ * Where to land after Google or Apple sign-in: the page the customer was on, with its query
+ * (a referral code, a preselected service), and never another site.
+ */
+export function safeReturnPath(returnTo: string): string {
+  return returnTo.startsWith("/") && !returnTo.startsWith("//") && !returnTo.startsWith("/\\")
+    ? returnTo
+    : "/account";
+}
