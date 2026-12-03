@@ -145,6 +145,9 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://placeholder.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_placeholder
+          # Accounts on, so /account and /book render their signed-out state.
+          VITE_CORE_SUPABASE_URL: https://core-placeholder.supabase.co
+          VITE_CORE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_coreplaceholder
 
       - name: Smoke test every route
         run: node scripts/smoke.mjs

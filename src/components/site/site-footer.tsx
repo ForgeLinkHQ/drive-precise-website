@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { BUSINESS, SERVICE_AREAS } from "@/lib/business";
 import { CATEGORY_LABEL, CATEGORY_ORDER, CATEGORY_SLUG, FROM_PRICE_CAVEAT } from "@/lib/services";
 import { mailtoHref, telHref } from "@/lib/contact-links";
-import { TECHMAN, techmanPortalConfigured } from "@/lib/techman";
+import { accountsEnabled } from "@/lib/account/core";
 
 /**
  * The footer carries the legal framework (§48).
@@ -217,20 +217,14 @@ export function SiteFooter() {
                   Booking & cancellation
                 </Link>
               </li>
-              {/* The customer portal (§28). Somebody sent an estimate last week
-                  has an email with a link in it; this is for when they cannot
-                  find that email. Omitted entirely when unconfigured, rather
-                  than rendered as a dead link. */}
-              {techmanPortalConfigured() && (
+              {/* The customer account: bookings, quotes to approve, reports and
+                  the Car Club — the same account as the app. Omitted when
+                  accounts are switched off, rather than rendered as a dead link. */}
+              {accountsEnabled() && (
                 <li>
-                  <a
-                    href={TECHMAN.portalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-accent"
-                  >
-                    Approve or pay an estimate
-                  </a>
+                  <Link to="/account" className="hover:text-accent">
+                    Your account
+                  </Link>
                 </li>
               )}
             </ul>

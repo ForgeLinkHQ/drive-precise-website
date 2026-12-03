@@ -21,11 +21,8 @@ import {
   type EnquiryLineItem,
 } from "@/lib/enquiry";
 import { formatGbp } from "@/lib/services";
-import { handoffTextFor } from "@/lib/techman-handoff";
-import { techmanBookingHref, techmanDeepLinkingConfigured } from "@/lib/techman";
 import { formatMileage, formatRegistration } from "@/lib/vehicle";
 import { REFERRAL_SOURCE_LABEL, type ReferralSource } from "@/lib/attribution";
-import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/enquiries")({
@@ -236,7 +233,6 @@ function EnquiryDetail({
   const [quotedTotal, setQuotedTotal] = useState(
     enquiry.quoted_total_gbp !== null ? String(enquiry.quoted_total_gbp) : "",
   );
-  const [techmanRef, setTechmanRef] = useState(enquiry.techman_reference ?? "");
   const [adminNotes, setAdminNotes] = useState(enquiry.admin_notes ?? "");
   const [lostReason, setLostReason] = useState(enquiry.lost_reason ?? "");
   const [saving, setSaving] = useState(false);
@@ -258,7 +254,6 @@ function EnquiryDetail({
       .update({
         status,
         quoted_total_gbp: parsedTotal,
-        techman_reference: techmanRef.trim() || null,
         admin_notes: adminNotes.trim() || null,
         lost_reason: status === "lost" ? lostReason.trim() || null : null,
       })
@@ -271,16 +266,6 @@ function EnquiryDetail({
       onSaved();
     }
   };
-
-  /**
-   * The TechMan handoff block (§28).
-   *
-   * Built by `techman-handoff.ts` rather than here, so the clipboard block, the
-   * owner alert email and any future API call are all one shape. See that file
-   * for why this is still a person copying text.
-   */
-  const handoff = handoffTextFor(enquiry);
-  const bookingLink = techmanBookingHref({ registration: enquiry.registration });
 
   // A real modal, not a positioned div. The previous version trapped no focus,
   // ignored Escape, left the page behind scrolling and never returned focus to
@@ -385,15 +370,6 @@ function EnquiryDetail({
                   />
                 )}
               </Field>
-              <Field label="TechMan reference" hint="Once the job exists in TechMan.">
-                {(props) => (
-                  <Input
-                    {...props}
-                    value={techmanRef}
-                    onChange={(e) => setTechmanRef(e.target.value)}
-                  />
-                )}
-              </Field>
             </div>
 
             {status === "lost" && (
@@ -418,57 +394,15 @@ function EnquiryDetail({
               )}
             </Field>
 
-            {/* The other half of the TechMan loop (§28).
-                Once a job is priced, the customer picks their own slot rather
-                than the two of you trading dates over WhatsApp. The link
-                preselects the vehicle, and the labour slot too once TechMan
-                confirm the parameter name — see techman.ts. */}
-            {bookingLink && (
-              <div className="rounded-md border border-border p-4">
-                <p className="text-sm font-medium">Send the customer a booking link</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {techmanDeepLinkingConfigured()
-                    ? "Opens their booking with this vehicle already selected."
-                    : "Opens the booking flow. It will not preselect the job until VITE_TECHMAN_SLOT_PARAM is set."}
-                </p>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  className="mt-3"
-                  onClick={() => {
-                    void navigator.clipboard
-                      .writeText(bookingLink)
-                      .then(() => {
-                        trackEvent("booking_link_sent");
-                        toast.success("Booking link copied");
-                      })
-                      .catch(() => toast.error("Couldn't copy. Select the link instead."));
-                  }}
-                >
-                  Copy booking link
-                </Button>
-              </div>
-            )}
-
-            <details className="rounded-md border border-border p-4">
-              <summary className="cursor-pointer text-sm font-medium">Copy for TechMan</summary>
-              <pre className="mt-3 overflow-x-auto rounded bg-secondary p-3 text-xs whitespace-pre-wrap">
-                {handoff}
-              </pre>
-              <Button
-                size="sm"
-                variant="outline"
-                className="mt-3"
-                onClick={() => {
-                  void navigator.clipboard
-                    .writeText(handoff)
-                    .then(() => toast.success("Copied"))
-                    .catch(() => toast.error("Couldn't copy. Select the text instead."));
-                }}
-              >
-                Copy to clipboard
-              </Button>
-            </details>
+            {/* Every website enquiry is forwarded to the Control Centre as a
+                customer, vehicle and job (sync-control-centre), so the
+                follow-up — a firm quote the customer approves line by line,
+                and the booking — happens there and reaches them in their
+                account and the app. */}
+            <p className="rounded-md border border-border p-4 text-sm text-muted-foreground">
+              Price and book this in the Control Centre: the enquiry is already there as a job under
+              reference <span className="font-mono">{enquiry.reference}</span>.
+            </p>
           </div>
         </DialogBody>
 

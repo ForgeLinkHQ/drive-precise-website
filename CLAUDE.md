@@ -80,47 +80,41 @@ These come from the client brief and are enforced by tests, not just documented.
 8. **Not affiliated with BMW.** BMW is the specialism, not the employer. The
    footer says so on every page.
 
-## TechMan GMS — where the business actually runs
+## The Control Centre — where the business actually runs
 
-TechMan is the garage management system. The diary, estimates, invoices and
-payments live there, not here. This site feeds it; it is not a second copy of it.
+Drive Precise runs on its own Control Centre (repo `budget-accounting-forgelink`):
+the diary, quotes, service sheets and inspections, invoices, reminders and the
+Car Club. TechMan is no longer used. This site is the public front door and the
+customer's window onto that system; the Drive Precise app is the other window,
+and both use the same account.
 
-Three customer-facing surfaces matter, and only two are ever linked from here:
-
-| Surface           | Host                               | Role                       |
-| ----------------- | ---------------------------------- | -------------------------- |
-| Web Booking       | `drivepreciseltd.wsptm.com`        | Embedded at `/book`        |
-| Customer Portal   | `drivepreciseltd.portal.wsptm.com` | Estimate → authorise → pay |
-| System / TechView | `WDPR1001.wsptm.com`               | Staff only. Never linked.  |
-
-**The setting that is easy to get backwards.** TechMan's own "Web Booking URL"
-field (`Settings > Sites`) is _this site's_ `/book` page, not the TechMan host.
-It is what TechMan puts into reminder emails and SMS, so pointing it at TechMan
-makes every reminder link bypass the website.
-
-**There is no TechMan API.** Its documented web integration is one-directional
-and its real integrations are commercial partner deals. `techman-handoff.ts` is
-therefore an interface with two providers: `manual` (live) and `api` (dark,
-switched by `VITE_TECHMAN_HANDOFF_MODE` the day credentials are confirmed).
-Do not write an HTTP client against a guessed shape — see the comment above
-`techman_reference` in `20260801020000_enquiries.sql`.
-
-**Two doors, and only one of them is self-service.** `/quote` is for work whose
-price depends on the car, which is most of it. `/book` is for the minority with
-a genuinely fixed price. `selfBookableSlot()` in `src/lib/techman.ts` is the
-gate, and every branch of it stops a specific bad booking: one service only (a
-TechMan booking is one labour slot), `fixed` only (§20), `priceConfirmed` only
-(a placeholder must never become a contractual offer), and a mapped
-`internal.techmanSlot`. `src/test/techman.test.ts` tests each branch separately.
-
-**The CSP is load-bearing.** The widget is a third-party script that injects an
-iframe. `vercel.json` must list the booking host under `script-src`, `frame-src`
-and `connect-src` — `frame-src` absent is not neutral, it falls back to
-`default-src 'self'` and silently refuses the iframe. `src/test/csp.test.ts`
-guards this, including that `frame-ancestors` still admits the Portal.
-
-**VAT.** TechMan Labour Slot prices are entered _ex. VAT_ and Drive Precise is
-not VAT registered. Slot prices must equal the site's prices exactly.
+- **Accounts** sign in to the Control Centre's Supabase Auth
+  (`VITE_CORE_SUPABASE_URL` + publishable key): a six-digit email code, Google
+  or Apple. This site's own Supabase project is unchanged and holds enquiries,
+  copy and the catalogue's editorial content.
+- **Every account call goes through `/api/core/*`** on this site, which forwards
+  to `CORE_API_URL` — only `/api/customer` and `/api/customer/public` are
+  reachable (`coreTarget()`, tested). So the CSP admits no new host and the
+  Control Centre's address stays server configuration.
+- **Prices** are decided in the Control Centre's price list and overlaid onto
+  this catalogue by `applyCorePrices()` — price, pricing type, confirmation and
+  whether the service books itself. Descriptions and everything editorial stay
+  here. `/api/catalogue` publishes the shipped catalogue (public fields only,
+  §60) so the Control Centre can import it once.
+- **Two doors, and only one of them is self-service.** `/quote` is for work
+  whose price depends on the car, which is most of it. `/book` books a visit
+  into the Control Centre's diary: a single confirmed fixed-price service that
+  the price list marks "books itself" is confirmed at once; anything else is a
+  request Brandon confirms. `selfBookableService()` is the gate and
+  `src/test/account.test.ts` tests each branch.
+- **`/account`** — cars (DVLA/DVSA lookup, MOT/tax/insurance/service due dates,
+  own reminders), bookings with live status, quotes approved line by line,
+  reports (service sheets, inspections with photos and a score, health checks),
+  the Car Club and notification preferences.
+- **`/report/$token`** — a report shared by link, for a pre-purchase buyer
+  without an account.
+- **The CSP admits no third-party script or frame.** `src/test/csp.test.ts`
+  keeps it that way, and that `frame-ancestors` still admits the Portal.
 
 ## Managed From The Portal
 
@@ -172,10 +166,11 @@ After deploying, schedule via pg_cron and set the function secrets
 - `src/lib/basket.ts` — the quote draft store, persistence and totals.
 - `src/lib/enquiry.ts` — validation, the immutable snapshot, submission.
 - `src/lib/whatsapp.ts` — the prefilled handoff message.
-- `src/lib/techman.ts` — TechMan configuration, deep links, and the self-booking gate.
-- `src/lib/techman-handoff.ts` — getting an enquiry into TechMan. One interface, two providers.
-- `src/routes/book.tsx` — online booking, behind a postcode coverage check.
-- `src/components/site/techman-booking.tsx` — the embed, with a fallback that survives a blocked script.
+- `src/lib/account/` — the Control Centre contract, client, sign-in and the self-booking gate.
+- `src/routes/api.core.$.ts` — the same-origin door to the Control Centre's customer API.
+- `src/routes/book.tsx` — online booking into the Control Centre's diary.
+- `src/routes/account.*.tsx` — the customer account.
+- `src/components/account/report-view.tsx` — service sheets, inspections and health checks as the customer reads them.
 - `src/lib/service-catalog.ts` — database overlay with the shipped catalogue underneath.
 - `src/routes/quote.tsx` — the seven-step builder.
 - `supabase/migrations/` — schema, RLS and the definer functions that are the only

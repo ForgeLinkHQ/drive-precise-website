@@ -129,21 +129,21 @@ Prefilled WhatsApp message — the customer only presses send
         ↓
 Drive Precise confirms the vehicle-specific price
         ↓
-Admin marks it quoted / accepted / booked, copies the TechMan block
+The enquiry is already a job in the Control Centre (sync-control-centre)
         ↓
-TechMan sends the estimate; the customer approves and pays on its portal
+A firm quote reaches the customer's account and app; they approve it line by line
 ```
 
 The second door, for work with a genuinely fixed price:
 
 ```
-/book  →  postcode coverage check  →  TechMan web booking widget
-                                              ↓
-                                     straight into the live diary
+/book  ->  sign in  ->  car, work, address, day, time  ->  the Control Centre's diary
+          one confirmed fixed price books itself; anything else Brandon confirms
 ```
 
-Only a single, confirmed, fixed-price service mapped to a labour slot may be
-booked this way — `selfBookableSlot()` is the gate, and §20 is why.
+Only a single, confirmed, fixed-price service the Control Centre's price list
+marks "books itself" is confirmed straight away. `selfBookableService()` is the
+gate, and §20 is why.
 
 ### Design rules the code enforces
 
@@ -193,11 +193,9 @@ Views: `enquiry_funnel_daily`, `service_attachment`, `partner_referral_summary`.
 
 ## Not built yet, by design
 
-Customer accounts (§38), automated review requests (§39) and service reminders
-(§40). The schema has room for each; none of them block launch.
+Automated review requests (§39). Customer accounts (§38) and service reminders
+(§40) now exist, in the Control Centre: see `/account`.
 
-**TechMan API integration** (§28) remains unbuilt because no supported API
-exists, not because nobody got to it. The website now embeds TechMan's booking
-widget at `/book` and links its customer portal, and `techman-handoff.ts` is an
-interface with a `manual` provider live and an `api` provider dark — so the day
-TechMan confirm credentials, nothing that calls it has to change.
+**TechMan** is no longer part of the business. Bookings, quotes, reports,
+reminders and the Car Club run in the Drive Precise Control Centre, and
+customers reach them through `/account` here or the Drive Precise app.
