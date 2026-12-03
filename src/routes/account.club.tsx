@@ -4,13 +4,18 @@ import { Award, Copy, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { messageOf, useAccount } from "@/components/account/use-account";
 import { dayLabel } from "@/lib/account/booking";
+import { inviteLink, referralFromSearch } from "@/lib/account/referral";
 
-export const Route = createFileRoute("/account/club")({ component: Club });
+export const Route = createFileRoute("/account/club")({
+  validateSearch: referralFromSearch,
+  component: Club,
+});
 
 /** Drive Precise Car Club: points per visit, a referral code to share, and offers. */
 function Club() {
   const { snapshot, run } = useAccount();
-  const [code, setCode] = useState("");
+  const { ref } = Route.useSearch();
+  const [code, setCode] = useState(ref ?? "");
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   if (!snapshot) return null;
@@ -114,6 +119,17 @@ function Club() {
               <Copy className="size-4" />
             </Button>
           </div>
+          <button
+            type="button"
+            className="mt-1 text-sm underline"
+            onClick={() => {
+              const link = inviteLink(window.location.origin, club.referralCode ?? "");
+              void navigator.clipboard?.writeText(link);
+              setMessage("Invite link copied — your friend's code fills itself in.");
+            }}
+          >
+            Copy invite link
+          </button>
           <div className="text-xs text-muted-foreground">
             {club.referrals.joined} joined · {club.referrals.rewarded} rewarded
           </div>

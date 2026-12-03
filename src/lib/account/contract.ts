@@ -337,6 +337,9 @@ export interface RegistryVehicle {
   firstRegistered: string | null;
   motDue: string | null;
   taxDue: string | null;
+  taxStatus: string | null;
+  recallStatus: string | null;
+  motHistory: MotTest[];
 }
 
 export type CustomerAction =

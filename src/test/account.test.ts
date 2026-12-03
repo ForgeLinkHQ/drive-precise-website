@@ -4,6 +4,12 @@ import { describe, expect, it } from "vitest";
 import { dayLabel, dueLabel, selfBookableService } from "@/lib/account/booking";
 import { CUSTOMER_API_VERSION } from "@/lib/account/contract";
 import { coreTarget } from "@/lib/account/core";
+import { inviteLink, referralFromSearch } from "@/lib/account/referral";
+import {
+  androidAssetLinks,
+  appleAppSiteAssociation,
+  wellKnownResponse,
+} from "@/lib/account/app-links";
 import { applyCorePrices } from "@/lib/service-catalog";
 import { SERVICES, type Service } from "@/lib/services";
 
@@ -154,5 +160,72 @@ describe("TechMan is gone", () => {
         "techman",
       );
     }
+  });
+});
+
+describe("referral links", () => {
+  it("carries a shared code into the join form, cleaned the way the Control Centre cleans it", () => {
+    expect(referralFromSearch({ ref: " gary-7kq2 " })).toEqual({ ref: "GARY-7KQ2" });
+    expect(referralFromSearch({ ref: "<script>" })).toEqual({ ref: "SCRIPT" });
+    expect(referralFromSearch({})).toEqual({});
+    expect(referralFromSearch({ ref: 42 })).toEqual({});
+  });
+
+  it("builds a link the website can open", () => {
+    expect(inviteLink("https://www.driveprecise.co.uk/", "GARY-7KQ2")).toBe(
+      "https://www.driveprecise.co.uk/account/club?ref=GARY-7KQ2",
+    );
+  });
+});
+
+describe("app links (/.well-known)", () => {
+  const FP = Array.from({ length: 32 }, () => "AB").join(":");
+
+  it("serves nothing until the store identities are configured — phones cache what they read", () => {
+    expect(appleAppSiteAssociation({})).toBeNull();
+    expect(appleAppSiteAssociation({ APP_BUNDLE_ID: "uk.co.driveprecise.app" })).toBeNull();
+    expect(androidAssetLinks({ APP_BUNDLE_ID: "uk.co.driveprecise.app" })).toBeNull();
+    expect(wellKnownResponse(null).status).toBe(404);
+  });
+
+  it("refuses a malformed Team ID or fingerprint rather than publishing it", () => {
+    expect(
+      appleAppSiteAssociation({
+        APP_BUNDLE_ID: "uk.co.driveprecise.app",
+        APP_APPLE_TEAM_ID: "TEAMID",
+      }),
+    ).toBeNull();
+    expect(
+      androidAssetLinks({
+        APP_BUNDLE_ID: "uk.co.driveprecise.app",
+        APP_ANDROID_SHA256: "REPLACE:ME",
+      }),
+    ).toBeNull();
+  });
+
+  it("ties the app to passkeys and to /account links only", () => {
+    expect(
+      appleAppSiteAssociation({
+        APP_BUNDLE_ID: "uk.co.driveprecise.app",
+        APP_APPLE_TEAM_ID: "abcde12345",
+      }),
+    ).toEqual({
+      webcredentials: { apps: ["ABCDE12345.uk.co.driveprecise.app"] },
+      applinks: {
+        details: [
+          {
+            appIDs: ["ABCDE12345.uk.co.driveprecise.app"],
+            components: [{ "/": "/account" }, { "/": "/account/*" }],
+          },
+        ],
+      },
+    });
+    const links = androidAssetLinks({
+      APP_BUNDLE_ID: "uk.co.driveprecise.app",
+      APP_ANDROID_SHA256: `${FP.toLowerCase()}, ${FP}`,
+    });
+    expect(links?.[0]).toMatchObject({
+      target: { package_name: "uk.co.driveprecise.app", sha256_cert_fingerprints: [FP, FP] },
+    });
   });
 });
