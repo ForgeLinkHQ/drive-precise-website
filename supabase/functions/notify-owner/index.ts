@@ -53,8 +53,8 @@ interface Detail {
  * The work requested, as a list.
  *
  * The pricing type travels with each line rather than being summarised at the
- * bottom, for the same reason it does in the WhatsApp message and the TechMan
- * handoff block: the first thing worth knowing is which lines are already firm
+ * bottom, for the same reason it does in the WhatsApp message and the Control
+ * Centre's job: the first thing worth knowing is which lines are already firm
  * and which are the actual job.
  *
  * Every field is treated as optional. Alerts queued before the migration that

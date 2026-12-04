@@ -21,7 +21,7 @@ function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       intro="What we collect, why, and what you can ask us to do about it."
-      updated="August 2026"
+      updated="December 2026"
     >
       <h2>Who we are</h2>
       <p>
@@ -45,6 +45,35 @@ function PrivacyPage() {
         A vehicle registration is personal data under UK GDPR, because it can identify a person via
         the DVLA. We treat it accordingly: it is never sent to our analytics, never used for
         marketing, and never shared except as described below.
+      </p>
+
+      <h2>What we hold if you create an account</h2>
+      <p>
+        An account — here or in the Drive Precise app, which share it — adds a little more, all of
+        it to run the service you asked for:
+      </p>
+      <ul>
+        <li>Your sign-in email (or the identifier Apple or Google gives us if you use them).</li>
+        <li>
+          Your cars, the details the DVLA and DVSA hold about them (make, model, colour, tax and MOT
+          dates, MOT history), and the dates you add yourself, such as insurance renewal.
+        </li>
+        <li>
+          Your bookings, quotes and the decisions you make on them, and the reports from our visits,
+          including photos of your car.
+        </li>
+        <li>Your reminder settings, and a device token if you allow notifications in the app.</li>
+        <li>Car Club points, your referral code and who joined with it.</li>
+      </ul>
+      <p>
+        Reminders about your own car's MOT, tax, insurance and servicing are part of the service,
+        and you choose when they come or turn them off in Settings. Car Club offers are marketing:
+        we send them only if you tick the box asking for them, and you can untick it at any time.
+      </p>
+      <p>
+        You can delete your account from Settings. That removes your sign-in, cars, reminders and
+        points straight away; records of work we've carried out and invoices are kept for the period
+        below, because the law requires it.
       </p>
 
       <h2>Why we're allowed to hold it</h2>
@@ -91,8 +120,14 @@ function PrivacyPage() {
           to WhatsApp's own privacy terms as well as ours.
         </li>
         <li>
-          <strong>Our garage management system,</strong> where a quote becomes an actual job. It
-          holds your customer record, vehicle history and invoices.
+          <strong>Our own business system,</strong> where a quote becomes an actual job. It holds
+          your customer record, account, vehicle history, reports, quotes and invoices, on Supabase,
+          and sends your reminders and updates by email (through Resend) and, if you use the app, by
+          notification (through Expo).
+        </li>
+        <li>
+          <strong>The DVLA and DVSA,</strong> which we ask for your car's details and MOT history
+          when you add it by registration.
         </li>
         <li>
           <strong>Partner businesses,</strong> only where you've agreed to us arranging work with

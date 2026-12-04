@@ -4,8 +4,8 @@
  * This is the object the whole front end exists to produce. §67: "The
  * operating system behind it should make every enquiry structured enough that
  * Drive Precise can quote it → book it → complete it → document it → invoice
- * it." Everything TechMan will need is captured here, in a shape that a human
- * can copy across in one go (§28) until an official API exists.
+ * it." Everything the Control Centre needs to turn this into a customer, a car
+ * and a job is captured here, and forwarded there by sync-control-centre.
  *
  * The snapshot is immutable by intent. Prices are resolved from the live
  * catalogue exactly once — at submit — and frozen into the record, so the
@@ -308,7 +308,7 @@ export type SubmitResult =
  * right response to a database being unreachable is to hand them a WhatsApp
  * message containing everything they told us — not an apology and an empty
  * screen. Drive Precise creates the record by hand in that case, which is the
- * same manual path §28 already accepts for TechMan.
+ * same manual path the Control Centre's quick-add already provides.
  */
 export async function submitEnquiry(snapshot: EnquirySnapshot): Promise<SubmitResult> {
   try {

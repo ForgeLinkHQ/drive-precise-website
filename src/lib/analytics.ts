@@ -43,10 +43,9 @@ export type SiteEvent =
   | "review_step_reached"
   | "quote_requested"
   | "whatsapp_clicked"
-  // The TechMan booking funnel (§28). `booking_started` fires when the widget
-  // is reached, `booking_link_sent` when a priced enquiry is handed a deep
-  // link. The gap between them and `quote_requested` is what says whether
-  // self-service booking is actually taking work off the phone.
+  // The booking funnel: `booking_started` when a visit request is sent from
+  // /book, `booking_link_sent` when a priced enquiry is offered the self-booking
+  // door, `booking_unavailable` when a request is refused.
   | "booking_page_view"
   | "booking_started"
   | "booking_link_sent"

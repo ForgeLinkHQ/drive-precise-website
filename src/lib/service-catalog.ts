@@ -4,6 +4,10 @@
  * Precedence:
  *   1. `get_public_services()` / `get_public_packages()`, when they return rows.
  *   2. The arrays in services.ts and packages.ts.
+ * Then, over whichever of those won, the Control Centre's price list: the
+ * price, pricing type, confirmation and "books itself" flag are decided there,
+ * by the person who runs the business, and the website and the app both read
+ * them from it. Descriptions, add-ons and everything editorial stay here.
  *
  * The fallback is not a formality. If Supabase is unreachable the site still
  * renders a full menu with prices, the builder still works, and the customer
@@ -32,6 +36,9 @@ import {
   type ModStream,
 } from "./services";
 import { PACKAGES, type ServicePackage } from "./packages";
+import type { CoreService } from "./account/contract";
+import { fetchPublic } from "./account/client";
+import { accountsEnabled } from "./account/core";
 
 export interface Catalogue {
   services: Service[];
@@ -189,6 +196,47 @@ export function rowToPackage(row: PublicPackageRow): ServicePackage | null {
   };
 }
 
+/**
+ * The Control Centre's prices over this site's catalogue, matched by id.
+ *
+ * Once the Control Centre has a price list, a service it does not list is one
+ * it has switched off, and it leaves the menu. An empty list means nothing has
+ * been imported yet, and changes nothing. A malformed entry (a fixed price with
+ * no number) is ignored rather than trusted, as `rowToService` does.
+ */
+export function applyCorePrices(services: Service[], core: CoreService[]): Service[] {
+  if (core.length === 0) return services;
+  const bySlug = new Map(core.map((entry) => [entry.slug, entry]));
+  return services.flatMap((service) => {
+    const entry = bySlug.get(service.id);
+    if (!entry) return [];
+    if (entry.pricingType !== "quote" && (entry.priceGbp === null || entry.priceGbp < 0))
+      return [service];
+    return [
+      {
+        ...service,
+        name: entry.name || service.name,
+        pricing: entry.pricingType,
+        priceGbp: entry.pricingType === "quote" ? undefined : (entry.priceGbp ?? undefined),
+        priceSuffix: entry.priceSuffix ?? service.priceSuffix,
+        priceConfirmed: entry.pricingType !== "quote" && entry.priceConfirmed,
+        durationMinutes: entry.durationMinutes ?? service.durationMinutes,
+        selfBookable: entry.selfBookable && entry.pricingType === "fixed" && entry.priceConfirmed,
+      },
+    ];
+  });
+}
+
+async function corePrices(): Promise<CoreService[]> {
+  // No Control Centre configured on this deployment: the site's own prices stand.
+  if (!accountsEnabled()) return [];
+  try {
+    return (await fetchPublic()).services;
+  } catch {
+    return [];
+  }
+}
+
 const SHIPPED: Catalogue = {
   services: SERVICES,
   packages: PACKAGES,
@@ -215,9 +263,10 @@ function subscribe(onChange: () => void): () => void {
 
 async function load(): Promise<void> {
   try {
-    const [servicesResult, packagesResult] = await Promise.all([
+    const [servicesResult, packagesResult, core] = await Promise.all([
       supabase.rpc("get_public_services"),
       supabase.rpc("get_public_packages"),
+      corePrices(),
     ]);
 
     const serviceRows = (servicesResult.data ?? []) as PublicServiceRow[];
@@ -229,12 +278,15 @@ async function load(): Promise<void> {
     // An empty table means "nothing has been published here yet" far more often
     // than "Drive Precise offers nothing". Keep the shipped menu.
     if (services.length === 0) {
-      publish({ ...SHIPPED, loading: false });
+      const priced = applyCorePrices(SERVICES, core);
+      const next = { ...SHIPPED, services: priced, loading: false, fromDatabase: core.length > 0 };
+      if (core.length > 0) cache = next;
+      publish(next);
       return;
     }
 
     const next: Catalogue = {
-      services,
+      services: applyCorePrices(services, core),
       // Packages fall back independently: a published service catalogue with an
       // empty package table should still offer the shipped packages rather than
       // silently dropping the upgrade logic.
