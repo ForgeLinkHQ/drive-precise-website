@@ -973,7 +973,7 @@ function SentScreen({ snapshot, warning }: { snapshot: EnquirySnapshot; warning?
                 <Button asChild size="lg">
                   <Link
                     to="/book"
-                    search={{ service: bookable }}
+                    search={{ service: bookable, enquiry: snapshot.reference ?? undefined }}
                     onClick={() =>
                       trackEvent("booking_link_sent", {
                         itemId: bookable,

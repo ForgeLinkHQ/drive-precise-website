@@ -400,6 +400,7 @@ export type CustomerAction =
       address: string;
       postcode: string;
       idempotencyKey: string;
+      enquiryReference?: string | null;
     }
   | { action: "booking.cancel"; id: string; reason?: string }
   | { action: "quote.view"; id: string }
