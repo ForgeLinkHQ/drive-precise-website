@@ -41,10 +41,16 @@ export function coreApiUrl(): string | null {
  * `/api/core/<rest>` on this site → the Control Centre path it forwards to.
  * Only two destinations exist; anything else is refused before a request is made.
  */
-export function coreTarget(rest: string): "/api/customer" | "/api/customer/public" | null {
+export function coreTarget(
+  rest: string,
+): "/api/customer" | "/api/customer/public" | "/api/customer/link" | null {
   const clean = rest.replace(/^\/+|\/+$/g, "");
   if (clean === "account") return "/api/customer";
   if (clean === "public") return "/api/customer/public";
+  // The customer screens served at /app call the Control Centre's own paths under /api/core/app.
+  if (clean === "app/api/customer") return "/api/customer";
+  if (clean === "app/api/customer/public") return "/api/customer/public";
+  if (clean === "app/api/customer/link") return "/api/customer/link";
   return null;
 }
 

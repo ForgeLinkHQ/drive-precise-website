@@ -14,7 +14,7 @@
  * second caller wanted it and copying it is how the platform drifts.
  */
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
@@ -23,7 +23,8 @@ const ROOT = process.env.PLAYWRIGHT_BROWSERS_PATH || "/opt/pw-browsers";
 export function chromiumPath() {
   const candidates = [];
 
-  // An unversioned symlink, if the image provides one.
+  // An unversioned symlink, if the image provides one: to the binary itself, or to its directory.
+  candidates.push(join(ROOT, "chromium"));
   candidates.push(join(ROOT, "chromium", "chrome-linux", "chrome"));
 
   // Any versioned directory, newest build number first.
@@ -32,13 +33,15 @@ export function chromiumPath() {
       .filter((d) => /^chromium-\d+$/.test(d))
       .sort((a, b) => Number(b.split("-")[1]) - Number(a.split("-")[1]));
     for (const dir of versioned) {
+      // Newer builds unpack to chrome-linux64.
+      candidates.push(join(ROOT, dir, "chrome-linux64", "chrome"));
       candidates.push(join(ROOT, dir, "chrome-linux", "chrome"));
     }
   } catch {
     // No browsers directory at all: fall through and let Playwright decide.
   }
 
-  return candidates.find((path) => existsSync(path));
+  return candidates.find((path) => existsSync(path) && statSync(path).isFile());
 }
 
 /** Launch options that work here and stay empty when Playwright can cope alone. */
