@@ -117,9 +117,13 @@ describe("applyCorePrices: the Control Centre's price list over this catalogue",
 });
 
 describe("the same-origin door to the Control Centre", () => {
-  it("forwards to exactly two places", () => {
+  it("forwards to exactly the customer API's three paths", () => {
     expect(coreTarget("account")).toBe("/api/customer");
     expect(coreTarget("/public/")).toBe("/api/customer/public");
+    // The customer screens at /app call the Control Centre's own paths through /api/core/app.
+    expect(coreTarget("app/api/customer")).toBe("/api/customer");
+    expect(coreTarget("app/api/customer/public")).toBe("/api/customer/public");
+    expect(coreTarget("app/api/customer/link")).toBe("/api/customer/link");
   });
   it("refuses everything else before a request is made", () => {
     for (const path of [
@@ -128,6 +132,9 @@ describe("the same-origin door to the Control Centre", () => {
       "reminders",
       "../integrations/drive-precise/enquiry",
       "account/extra",
+      "app/api/customer/dispatch",
+      "app/api/customer/reminders",
+      "app/api/integrations/drive-precise/enquiry",
     ]) {
       expect(coreTarget(path)).toBeNull();
     }
@@ -203,7 +210,7 @@ describe("app links (/.well-known)", () => {
     ).toBeNull();
   });
 
-  it("ties the app to passkeys and to /account links only", () => {
+  it("ties the app to passkeys, /account links and one-tap /l/ links only", () => {
     expect(
       appleAppSiteAssociation({
         APP_BUNDLE_ID: "uk.co.driveprecise.app",
@@ -215,7 +222,7 @@ describe("app links (/.well-known)", () => {
         details: [
           {
             appIDs: ["ABCDE12345.uk.co.driveprecise.app"],
-            components: [{ "/": "/account" }, { "/": "/account/*" }],
+            components: [{ "/": "/account" }, { "/": "/account/*" }, { "/": "/l/*" }],
           },
         ],
       },

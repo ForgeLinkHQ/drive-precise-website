@@ -18,6 +18,8 @@ export default tseslint.config(
       ".nitro",
       ".tanstack",
       ".vercel",
+      // The Drive Precise app's web build, copied in by scripts/customer-app-sync.mjs.
+      "public/app",
       "src/routeTree.gen.ts",
       "supabase/functions/**",
     ],

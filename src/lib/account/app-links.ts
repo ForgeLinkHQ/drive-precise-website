@@ -21,8 +21,12 @@ const BUNDLE = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
 const TEAM = /^[A-Z0-9]{10}$/;
 const SHA256 = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/;
 
-/** Only links into the signed-in account open in the app; a shared /report link stays on the web for buyers without it. */
-export const APP_LINK_PATHS = ["/account", "/account/*"];
+/**
+ * Links into the account, and one-tap links from texts and emails (/l/…), open
+ * in the app when it is installed; a shared /report link stays on the web for
+ * buyers without it.
+ */
+export const APP_LINK_PATHS = ["/account", "/account/*", "/l/*"];
 
 export function appleAppSiteAssociation(env: Env): object | null {
   const bundle = env.APP_BUNDLE_ID?.trim();
