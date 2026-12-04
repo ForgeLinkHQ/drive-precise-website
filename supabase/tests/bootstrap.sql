@@ -70,6 +70,16 @@ CREATE OR REPLACE FUNCTION net.http_post(
   timeout_milliseconds INT DEFAULT 5000
 ) RETURNS BIGINT LANGUAGE sql AS $$ SELECT 1::bigint $$;
 
+-- pg_net records each answer here; dispatch_owner_alerts reads it to know
+-- whether the Control Centre took an event.
+CREATE TABLE IF NOT EXISTS net._http_response (
+  id BIGINT PRIMARY KEY,
+  status_code INT,
+  timed_out BOOLEAN,
+  error_msg TEXT,
+  created TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE SCHEMA IF NOT EXISTS cron;
 CREATE OR REPLACE FUNCTION cron.schedule(job_name TEXT, schedule TEXT, command TEXT)
   RETURNS BIGINT LANGUAGE sql AS $$ SELECT 1::bigint $$;

@@ -18,3 +18,12 @@ Deploy the `sync-control-centre` Edge Function and apply migration `202609060400
 The Control Centre currently consumes `new_enquiry` and `quote_accepted`. Trade/stale events remain owner-notification events and are harmlessly ignored by the Control Centre endpoint.
 
 The handoff is idempotent by the website enquiry reference (`DP-xxxx`): a new enquiry creates/updates its canonical customer, vehicle and quote-required job; quote acceptance updates that same job rather than creating another copy.
+
+## Delivery
+
+Each event is posted until the Control Centre answers 2xx, then marked
+`cc_synced_at` on `owner_alert_queue`. A failure (or `sync-control-centre`
+answering 503 because its secrets are not set yet) is retried after 1, 2, 4 …
+minutes, capped at six hours, so an outage is waited out rather than losing
+the enquiry. `control_centre_backlog` lists anything not yet delivered, with
+its last error. The owner's email leg is separate and still sends once.

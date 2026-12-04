@@ -24,12 +24,18 @@ import { cn } from "@/lib/utils";
 interface BookSearch {
   service?: string;
   car?: string;
+  /** The website enquiry this booking follows, so the two become one job. */
+  enquiry?: string;
 }
 
 export const Route = createFileRoute("/book")({
   validateSearch: (search: Record<string, unknown>): BookSearch => ({
     service: typeof search.service === "string" ? search.service : undefined,
     car: typeof search.car === "string" ? search.car : undefined,
+    enquiry:
+      typeof search.enquiry === "string" && /^DP-\d{4,8}$/.test(search.enquiry)
+        ? search.enquiry
+        : undefined,
   }),
   head: () =>
     pageMeta({
@@ -206,6 +212,7 @@ function BookingForm() {
         address,
         postcode,
         idempotencyKey: key,
+        enquiryReference: search.enquiry ?? null,
       });
       setDone({ bookingId: result.bookingId, confirmed: Boolean(result.confirmed) });
     } catch (e) {

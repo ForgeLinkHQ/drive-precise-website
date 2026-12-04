@@ -19,9 +19,12 @@ serve(async (req) => {
       console.warn(
         "[sync-control-centre] integration secrets are not configured",
       );
+      // 503, not 200: the dispatcher marks an event delivered only on a 2xx,
+      // so until the secrets are set the enquiries wait in the queue rather
+      // than being dropped as handled.
       return jsonResponse(
-        { skipped: "control centre integration not configured" },
-        200,
+        { error: "control centre integration not configured" },
+        503,
       );
     }
     const response = await fetch(CONTROL_CENTRE_URL, {
