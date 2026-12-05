@@ -21,6 +21,7 @@ export function WhatsAppButton({
   size = "md",
   block,
   source,
+  tone = "light",
 }: {
   /** A fully-built message. Overrides `context`. */
   message?: string;
@@ -32,6 +33,8 @@ export function WhatsAppButton({
   block?: boolean;
   /** Where the click came from, for the funnel. */
   source?: string;
+  /** Which ground it sits on: the page, or the navy band. */
+  tone?: "light" | "deep";
 }) {
   if (!whatsappConfigured()) return null;
 
@@ -40,7 +43,7 @@ export function WhatsAppButton({
   return (
     <Button
       asChild
-      variant="whatsapp"
+      variant={tone === "deep" ? "whatsapp-deep" : "whatsapp"}
       size={size}
       block={block}
       className={cn(className)}

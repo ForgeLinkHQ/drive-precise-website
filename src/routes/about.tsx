@@ -99,7 +99,7 @@ function AboutPage() {
               </p>
 
               <section className="mt-14" aria-labelledby="background-heading">
-                <h2 id="background-heading" className="font-display text-2xl md:text-3xl">
+                <h2 id="background-heading" className="text-2xl md:text-[2rem]">
                   The background
                 </h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -118,7 +118,7 @@ function AboutPage() {
               </section>
 
               <section className="mt-14" aria-labelledby="honest-heading">
-                <h2 id="honest-heading" className="font-display text-2xl md:text-3xl">
+                <h2 id="honest-heading" className="text-2xl md:text-[2rem]">
                   Some things we're straight about
                 </h2>
                 <ul className="mt-6 space-y-4 text-muted-foreground">

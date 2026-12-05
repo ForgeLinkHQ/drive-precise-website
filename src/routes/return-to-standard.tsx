@@ -59,7 +59,7 @@ function ReturnToStandardPage() {
 
         <div className="shell py-10 lg:py-14">
           <section aria-labelledby="reasons-heading">
-            <h2 id="reasons-heading" className="font-display text-2xl md:text-3xl">
+            <h2 id="reasons-heading" className="text-2xl md:text-[2rem]">
               Why people book this
             </h2>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -78,7 +78,7 @@ function ReturnToStandardPage() {
           </section>
 
           <section className="mt-14" aria-labelledby="work-heading">
-            <h2 id="work-heading" className="font-display text-2xl md:text-3xl">
+            <h2 id="work-heading" className="text-2xl md:text-[2rem]">
               What we take off
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

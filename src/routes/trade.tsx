@@ -75,7 +75,7 @@ function TradePage() {
         <div className="shell py-10 lg:py-14">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="font-display text-2xl md:text-3xl">What we take on</h2>
+              <h2 className="text-2xl md:text-[2rem]">What we take on</h2>
               <ul className="mt-6 space-y-3">
                 {CAPABILITIES.map((item) => (
                   <li key={item} className="flex gap-3">

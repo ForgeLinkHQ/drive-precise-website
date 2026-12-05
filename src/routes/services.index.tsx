@@ -51,7 +51,7 @@ function ServicesIndex() {
               <a
                 key={category}
                 href={`#${CATEGORY_SLUG[category]}`}
-                className="rounded-full border border-border px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent"
+                className="inline-flex min-h-11 items-center rounded-md border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/60"
               >
                 {CATEGORY_LABEL[category]}
               </a>
@@ -71,7 +71,7 @@ function ServicesIndex() {
                 >
                   <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                      <h2 id={`${category}-heading`} className="font-display text-2xl md:text-3xl">
+                      <h2 id={`${category}-heading`} className="text-2xl md:text-[2rem]">
                         {CATEGORY_LABEL[category]}
                       </h2>
                       <p className="mt-2 max-w-2xl text-muted-foreground">

@@ -191,38 +191,20 @@ function QuotePage() {
       <SiteHeader />
 
       <main id="main" className="flex-1">
-        <div className="border-b border-border bg-secondary/40">
-          <div className="shell py-8 lg:py-10">
-            <h1 className="text-3xl md:text-4xl">Build your quote</h1>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
+        <div className="border-b border-border bg-secondary">
+          <div className="shell pt-10 pb-8 lg:pt-14 lg:pb-10">
+            <h1 className="text-[2.25rem] md:text-5xl">Build your quote</h1>
+            <p className="lede mt-4">
               Tell us about the car and what you'd like doing. We'll confirm the exact price for
               your vehicle before anything is booked.
             </p>
-            {/* A rail as well as chips. The chips say which step; the rail
-                says how much is left, which is what stops someone abandoning
-                at step three thinking there are ten. */}
-            <div className="mt-6 max-w-md">
-              <div className="flex items-baseline justify-between text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  Step {stepIndex + 1} of {STEPS.length} · {STEPS[stepIndex].label}
-                </span>
-                <span className="tabular">
-                  About {Math.max(1, STEPS.length - stepIndex)} min left
-                </span>
-              </div>
-              <div
-                className="mt-2 h-1.5 overflow-hidden rounded-full bg-border"
-                role="progressbar"
-                aria-valuemin={1}
-                aria-valuemax={STEPS.length}
-                aria-valuenow={stepIndex + 1}
-                aria-label="Quote progress"
-              >
-                <div
-                  className="h-full rounded-full bg-accent transition-[width] duration-300"
-                  style={{ width: `${((stepIndex + 1) / STEPS.length) * 100}%` }}
-                />
-              </div>
+            <div className="mt-8 flex items-baseline justify-between gap-4 text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">
+                Step {stepIndex + 1} of {STEPS.length}: {STEPS[stepIndex].label}
+              </span>
+              <span className="tabular">
+                About {Math.max(1, STEPS.length - stepIndex)} min left
+              </span>
             </div>
             <StepIndicator current={stepIndex} onJump={(id) => goTo(id)} />
           </div>
@@ -314,9 +296,16 @@ const NEXT_STEP: Record<StepId, StepId | undefined> = {
   review: undefined,
 };
 
+/**
+ * The steps as a segmented rail: each one a labelled tab whose underline is
+ * the progress bar. Navy for where you are, brass for what's done, a hairline
+ * for what's left — so the rail says how much remains, which is what stops
+ * someone abandoning at step three thinking there are ten, and the labels say
+ * which step is which. Each segment is a full 44px target.
+ */
 function StepIndicator({ current, onJump }: { current: number; onJump: (id: StepId) => void }) {
   return (
-    <ol className="mt-6 flex flex-wrap gap-x-2 gap-y-2" aria-label="Progress">
+    <ol className="mt-3 grid grid-cols-3 gap-x-2 md:grid-cols-6" aria-label="Progress">
       {STEPS.map((step, index) => {
         const state = index < current ? "done" : index === current ? "current" : "todo";
         return (
@@ -330,14 +319,19 @@ function StepIndicator({ current, onJump }: { current: number; onJump: (id: Step
               onClick={() => onJump(step.id)}
               aria-current={state === "current" ? "step" : undefined}
               className={cn(
-                "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium",
-                state === "current" && "border-accent bg-accent text-accent-foreground",
-                state === "done" && "border-border bg-background hover:border-accent",
-                state === "todo" && "border-border/60 text-muted-foreground",
+                "flex min-h-11 w-full items-center gap-1.5 border-b-[3px] pt-2 pb-1.5 text-left text-[13px] font-medium transition-colors disabled:opacity-100",
+                state === "current" && "border-primary text-foreground",
+                state === "done" && "border-brass text-foreground hover:border-primary",
+                state === "todo" && "border-border-strong/70 text-muted-foreground",
               )}
             >
-              {state === "done" && <Check className="size-3" aria-hidden="true" />}
-              {index + 1}. {step.label}
+              {state === "done" ? (
+                <Check className="size-3.5 shrink-0 text-brass-ink" aria-hidden="true" />
+              ) : (
+                <span className="tabular text-muted-foreground">{index + 1}</span>
+              )}
+              <span className="truncate">{step.label}</span>
+              {state === "done" && <span className="sr-only">, done</span>}
             </button>
           </li>
         );

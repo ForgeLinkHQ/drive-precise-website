@@ -123,7 +123,7 @@ export function SearchOverlay({
         <DialogBody className="px-2 py-2">
           {query.trim() === "" ? (
             <>
-              <p className="px-3 pt-2 pb-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p className="px-3 pt-2 pb-3 text-sm font-medium text-brass-ink">
                 Not sure what it's called?
               </p>
               <ul className="space-y-0.5">

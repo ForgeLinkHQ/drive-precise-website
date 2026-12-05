@@ -54,8 +54,8 @@ export function ServiceCard({
   return (
     <article
       className={cn(
-        "card-lift relative flex flex-col rounded-lg border bg-card p-5 shadow-card",
-        added ? "border-accent/60 ring-1 ring-accent/25" : "border-border",
+        "card-lift relative flex flex-col rounded-lg border bg-card p-6",
+        added ? "border-primary ring-1 ring-primary" : "border-border",
         className,
       )}
     >
@@ -74,9 +74,9 @@ export function ServiceCard({
           {service.shortDescription}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <delivery.icon className="size-3.5 shrink-0" aria-hidden="true" />
+            <delivery.icon className="size-3.5 shrink-0 text-brass-ink" aria-hidden="true" />
             {delivery.label}
           </span>
           {service.durationMinutes && (
@@ -85,7 +85,7 @@ export function ServiceCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         <PriceBadge
           pricing={service.pricing}
           priceGbp={service.priceGbp}
@@ -97,7 +97,9 @@ export function ServiceCard({
           <Button
             type="button"
             size="sm"
-            variant={added ? "outline" : "primary"}
+            // Filled means chosen. An outline "Add" on every card keeps a grid
+            // of twelve calm; the one you picked is the one that turns navy.
+            variant={added ? "primary" : "outline"}
             className="relative z-10"
             onClick={() => {
               if (added) {

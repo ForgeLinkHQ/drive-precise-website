@@ -56,7 +56,7 @@ export function AddOnList({ services }: { services: Service[] }) {
                   key={suggestion.service.id}
                   className="card-lift flex flex-col rounded-lg border border-border bg-card p-4 shadow-card"
                 >
-                  <p className="inline-flex w-fit rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-accent uppercase">
+                  <p className="text-[13px] font-medium text-brass-ink">
                     {suggestionReason(suggestion)}
                   </p>
                   <h3 className="mt-2 font-medium">{suggestion.service.name}</h3>

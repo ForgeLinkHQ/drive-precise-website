@@ -31,7 +31,7 @@ export function MobileBar() {
   return (
     <div
       className={cn(
-        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/98 backdrop-blur lg:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-md lg:hidden",
         "pb-[env(safe-area-inset-bottom,0px)]",
       )}
     >
@@ -83,13 +83,13 @@ function BarLink({
     <Link
       to={to}
       className="relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[11px] font-medium text-foreground/80"
-      activeProps={{ className: "text-accent" }}
+      activeProps={{ className: "text-primary" }}
     >
       {icon}
       {label}
       {badge !== undefined && (
         <span
-          className="absolute top-2 right-[calc(50%-1.6rem)] min-w-5 rounded-full bg-accent px-1.5 text-[10px] leading-5 text-accent-foreground"
+          className="absolute top-2 right-[calc(50%-1.6rem)] min-w-5 rounded-full bg-brass-light px-1.5 text-[10px] leading-5 font-semibold text-primary"
           aria-label={`${badge} ${badge === 1 ? "item" : "items"} in your request`}
         >
           {badge}

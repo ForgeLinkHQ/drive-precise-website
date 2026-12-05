@@ -66,7 +66,7 @@ function Club() {
               <input
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
-                className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono uppercase"
+                className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 font-mono uppercase"
               />
             </label>
             <Button type="submit" disabled={busy}>

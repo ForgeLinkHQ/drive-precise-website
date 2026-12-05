@@ -135,7 +135,7 @@ function Booking() {
               <input
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+                className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
               />
             </label>
             <div className="flex gap-2">

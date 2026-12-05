@@ -277,7 +277,7 @@ function BookingForm() {
             aria-label="Add a service"
             value={adding}
             onChange={(e) => setAdding(e.target.value)}
-            className="min-h-11 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="min-h-11 flex-1 min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-sm"
           >
             <option value="">Add a service…</option>
             {CATEGORY_ORDER.map((category) => (
@@ -310,7 +310,7 @@ function BookingForm() {
             value={work}
             onChange={(e) => setWork(e.target.value)}
             rows={3}
-            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+            className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
           />
         </label>
         {picked.length ? (
@@ -337,7 +337,7 @@ function BookingForm() {
               onChange={(e) => setAddress(e.target.value)}
               autoComplete="street-address"
               required
-              className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+              className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
             />
           </label>
           <label className="text-sm">
@@ -347,7 +347,7 @@ function BookingForm() {
               onChange={(e) => setPostcode(e.target.value.toUpperCase())}
               autoComplete="postal-code"
               required
-              className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 uppercase"
+              className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 uppercase"
             />
           </label>
         </div>

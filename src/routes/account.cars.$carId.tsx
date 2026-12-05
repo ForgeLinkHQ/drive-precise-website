@@ -356,7 +356,7 @@ function DateCard({
             const v = e.target.value || null;
             if (v !== value) void onSave(v);
           }}
-          className="w-full rounded-md border border-border bg-background px-3 py-2"
+          className="w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
         />
       </label>
       {extra}
@@ -389,7 +389,7 @@ function TextInline({
             (numeric ? e.target.value.replace(/[^\d]/g, "") : e.target.value).trim() || null;
           if (v !== value) void onSave(v);
         }}
-        className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+        className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
       />
     </label>
   );
@@ -427,7 +427,7 @@ function ReminderCard({ car, onError }: { car: CustomerVehicle; onError: (m: str
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g. Warranty ends, breakdown cover"
           aria-label="Reminder"
-          className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm"
+          className="w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-sm"
         />
         <div className="flex gap-2">
           <input
@@ -435,7 +435,7 @@ function ReminderCard({ car, onError }: { car: CustomerVehicle; onError: (m: str
             value={date}
             onChange={(e) => setDate(e.target.value)}
             aria-label="Due date"
-            className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm"
+            className="flex-1 min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-sm"
           />
           <select
             value={repeat}

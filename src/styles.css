@@ -1,34 +1,39 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
  * Design system — Drive Precise.
  *
- * The brief that shapes this: it should feel like landing on a main dealer's
- * site, with the attitude of the mobile specialist who actually looks after
- * your family's cars. Two halves that pull against each other, and both have
- * to win:
+ * Premium main dealer, kept honest. The brief: calm, confident, lots of
+ * space, navy with a restrained gold accent, crisp typography. It should feel
+ * like walking into a good dealer's reception, run by the mobile specialist
+ * who actually looks after your family's cars.
  *
- *   Main dealer  → a dark, confident opening; real depth and elevation;
- *                  disciplined grid; tabular figures; nothing amateur.
- *   Mobile spec. → warm plain English, prices on the page, no marble atrium,
- *                  no stock photo of a handshake, no fake luxury.
+ *   Navy        → the ground the site opens and closes on, and every primary
+ *                 action. One navy, used with conviction.
+ *   Brass       → a hairline, never a fill. Rules, markers, icon strokes, the
+ *                 top edge of the registration desk. If it ever becomes a
+ *                 button colour the restraint is gone.
+ *   Hairlines   → instead of boxes. Flat surfaces separated by 1px rules,
+ *                 because a stack of shadowed cards is the opposite of calm.
+ *   Type        → Archivo at a semi-expanded width for display, which carries
+ *                 the engineered, wide-shouldered feel of dealer signage
+ *                 without borrowing anybody's typeface; Instrument Sans for
+ *                 reading. Both self-hosted, so a page makes no third-party
+ *                 request at all.
  *
- * So: white and charcoal ground, one deep navy that carries the dealer weight,
- * a single precise blue spent only where it means something, and a UK number
- * plate as the signature device — the most recognisable object in this
- * customer's world, and the first thing a dealer site asks you for.
- *
- * Explicitly not: boy-racer, cheap mechanic, generic WordPress garage, BMW
- * corporate clone. No red. No carbon fibre. No neon.
+ * Still not: boy-racer, cheap mechanic, generic WordPress garage, BMW
+ * corporate clone. No red. No carbon fibre. No neon. No roundel.
  *
  * Accessibility (§49) is a constraint on the palette, not a coat of paint.
- * --muted-foreground clears 4.5:1 on both --background and --muted, and there
- * is no lighter body-text token because the brief forbids the thing it would
- * be used for.
+ * --muted-foreground clears 4.5:1 on both --background and --muted; brass is
+ * only ever text in its darker --brass-ink form (5.9:1 on white) or its
+ * lighter --brass-light form on the navy band (8.9:1).
  */
 
 @theme inline {
@@ -52,6 +57,16 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  /* The selected-state fill: a chosen car, an approved quote line, a picked
+   * slot. Pages used it before it existed, so those states rendered with no
+   * fill at all. */
+  --color-accent-wash: var(--accent-wash);
+
+  /* Brass. Three forms, each with one job: a decorative hairline, text on a
+   * light ground, text and marks on the navy band. */
+  --color-brass: var(--brass);
+  --color-brass-ink: var(--brass-ink);
+  --color-brass-light: var(--brass-light);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -79,10 +94,11 @@
   --color-status-action: var(--status-action);
   --color-status-action-wash: var(--status-action-wash);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans:
+    "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display:
-    "Archivo", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-plate: "Charles Wright", "Archivo", ui-sans-serif, system-ui, sans-serif;
+    "Archivo Variable", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-plate: "Charles Wright", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-card: var(--elevation-1);
   --shadow-lift: var(--elevation-2);
@@ -90,43 +106,53 @@
 }
 
 :root {
-  --radius: 0.625rem;
+  /* Small radii. Corners are softened, not rounded — a 10px pill on every
+   * surface is what makes a site look like a template. */
+  --radius: 0.375rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.23 0.014 258);
+  --background: #ffffff;
+  --foreground: #121a26;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.23 0.014 258);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.23 0.014 258);
+  --card: #ffffff;
+  --card-foreground: #121a26;
+  --popover: #ffffff;
+  --popover-foreground: #121a26;
 
-  --primary: oklch(0.28 0.062 262);
-  --primary-foreground: oklch(0.99 0.002 250);
+  /* Navy. */
+  --primary: #0f1c2e;
+  --primary-foreground: #ffffff;
 
-  /* Cooled a touch and lightened so a section fill reads as a change of
-   * surface rather than a smudge. */
-  --secondary: oklch(0.972 0.004 250);
-  --secondary-foreground: oklch(0.28 0.062 262);
+  /* Mist: the alternate surface. Cool, so it reads as daylight on paint
+   * rather than as a cream page. */
+  --secondary: #f4f5f7;
+  --secondary-foreground: #0f1c2e;
 
-  --muted: oklch(0.966 0.005 250);
-  --muted-foreground: oklch(0.468 0.021 258);
+  --muted: #f4f5f7;
+  --muted-foreground: #576172;
 
-  --accent: oklch(0.52 0.148 251);
-  --accent-foreground: oklch(0.99 0.002 250);
+  /* Dealer blue: links and selected states. Darker and quieter than the old
+   * bright accent, so the page reads navy rather than blue. */
+  --accent: #234a7d;
+  --accent-foreground: #ffffff;
+  --accent-wash: #edf2f8;
 
-  --destructive: oklch(0.52 0.19 27);
-  --destructive-foreground: oklch(0.99 0.002 250);
+  --brass: #b08d57;
+  --brass-ink: #7d5f32;
+  --brass-light: #d3b784;
 
-  --border: oklch(0.912 0.005 253);
-  --border-strong: oklch(0.855 0.008 253);
-  --input: oklch(0.87 0.007 253);
-  --ring: oklch(0.52 0.148 251);
+  --destructive: #b4232a;
+  --destructive-foreground: #ffffff;
 
-  --deep: oklch(0.215 0.043 264);
-  --deep-2: oklch(0.163 0.036 265);
-  --deep-foreground: oklch(0.985 0.003 250);
-  --deep-muted: oklch(0.755 0.023 255);
-  --deep-rule: oklch(1 0 0 / 13%);
+  --border: #e3e6eb;
+  --border-strong: #cbd1d9;
+  --input: #c4cbd5;
+  --ring: #234a7d;
+
+  --deep: #0f1c2e;
+  --deep-2: #0a1422;
+  --deep-foreground: #ffffff;
+  --deep-muted: #a9b4c4;
+  --deep-rule: rgb(255 255 255 / 12%);
 
   --status-good: oklch(0.49 0.126 152);
   --status-good-wash: oklch(0.955 0.032 152);
@@ -136,18 +162,13 @@
   --status-action-wash: oklch(0.958 0.028 25);
 
   /*
-   * Elevation. Two stacked shadows each — a tight contact shadow and a wide
-   * ambient one — because a single blur reads as a sticker and this has to
-   * look like it was designed by someone who has seen a dealer site.
-   * Tinted toward the navy rather than pure black, so a lifted card sits in
-   * the same light as everything around it.
+   * Elevation. Resting surfaces carry none: a card is a hairline on a flat
+   * ground, and shadow is kept for things that genuinely float — the mega
+   * menu, a dialog, the basket sheet.
    */
-  --elevation-1:
-    0 1px 2px oklch(0.28 0.062 262 / 6%), 0 1px 3px oklch(0.28 0.062 262 / 4%);
-  --elevation-2:
-    0 2px 4px oklch(0.28 0.062 262 / 6%), 0 8px 20px -6px oklch(0.28 0.062 262 / 12%);
-  --elevation-3:
-    0 4px 8px oklch(0.28 0.062 262 / 7%), 0 20px 44px -12px oklch(0.28 0.062 262 / 18%);
+  --elevation-1: 0 0 0 0 transparent;
+  --elevation-2: 0 1px 2px rgb(15 28 46 / 5%), 0 10px 24px -12px rgb(15 28 46 / 16%);
+  --elevation-3: 0 2px 6px rgb(15 28 46 / 6%), 0 24px 48px -16px rgb(15 28 46 / 24%);
 }
 
 .dark {
@@ -170,6 +191,11 @@
 
   --accent: oklch(0.685 0.132 249);
   --accent-foreground: oklch(0.178 0.019 262);
+  --accent-wash: oklch(0.26 0.04 255);
+
+  --brass: #b08d57;
+  --brass-ink: #d3b784;
+  --brass-light: #d3b784;
 
   --destructive: oklch(0.68 0.17 25);
   --destructive-foreground: oklch(0.178 0.019 262);
@@ -215,21 +241,39 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01" on;
   }
 
+  /*
+   * Display type. h1 and h2 are set semi-expanded: the width axis is what
+   * makes Archivo feel engineered rather than generic, and it is spent only on
+   * the two levels that carry the page. h3 and below stay at normal width so
+   * a grid of card titles doesn't shout.
+   */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.024em;
-    line-height: 1.08;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
-  h1 {
-    letter-spacing: -0.032em;
+  h1,
+  h2 {
+    font-stretch: 112%;
+    font-weight: 580;
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
   }
 
   /* Any figure that lines up in a column — prices, mileages, totals — gets
@@ -250,14 +294,20 @@
     border-radius: 3px;
   }
 
-  /* Inside the dark band the accent ring has too little contrast; the paper
-   * colour is the readable choice there. */
+  /* Inside the navy band the blue ring disappears; brass is the readable
+   * choice there, and the one place it is allowed to be loud. */
   .on-deep :focus-visible {
-    outline-color: var(--color-deep-foreground);
+    outline-color: var(--color-brass-light);
+  }
+
+  /* …except on a white surface set inside the band (the registration desk),
+   * where brass-light on white would vanish. */
+  .on-deep .surface-light :focus-visible {
+    outline-color: var(--color-ring);
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--color-accent) 24%, transparent);
+    background: color-mix(in oklch, var(--color-brass) 30%, transparent);
   }
 
   /*
@@ -281,12 +331,33 @@
 
 /* ── Utilities ─────────────────────────────────────────────────────────── */
 
+/*
+ * The small label above a heading. Sentence case in brass ink, at reading
+ * size — a tracked-out capital label above every heading is the commonest tell
+ * of a templated page, and this one only appears where it names something the
+ * heading doesn't (which department, which season).
+ */
 @utility eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-brass-ink);
+
+  .on-deep & {
+    color: var(--color-brass-light);
+  }
+}
+
+/*
+ * A display figure: prices and totals. Tabular and lining so a column of them
+ * lines up, at the display face's normal width.
+ */
+@utility figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
   font-weight: 600;
-  color: var(--color-accent);
+  letter-spacing: -0.01em;
 }
 
 /*
@@ -313,54 +384,38 @@
 /* The standard page gutter, so every section lines up down the page. */
 @utility shell {
   margin-inline: auto;
-  max-width: 80rem;
-  padding-inline: 1rem;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
 
   @variant md {
-    padding-inline: 1.5rem;
+    padding-inline: 2rem;
   }
 
   @variant lg {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 }
 
 /*
- * The dark band: hero, closing CTA, trade masthead.
+ * The navy band: hero, closing panels, trade masthead.
  *
- * A two-stop gradient plus a faint engineered grid. The grid is the restrained
- * version of the texture a dealer site would carry as a photograph — it reads
- * as precision at a glance and as nothing at all up close, which is the point.
- * Inlined as a data URI because the artifact CSP blocks external hosts and a
- * missing background here would leave white text on white.
+ * Flat navy with a slow fall to a deeper tone and nothing else — no glow, no
+ * grid, no texture. Calm is the brief, and a dealer's confidence comes from
+ * what it leaves out. A single brass hairline along the foot is the only
+ * ornament, and it marks where the band ends rather than decorating it.
  */
 @utility band-deep {
   position: relative;
   isolation: isolate;
   background-color: var(--color-deep);
-  background-image:
-    radial-gradient(
-      110% 85% at 82% 0%,
-      color-mix(in oklch, var(--color-accent) 26%, transparent) 0%,
-      transparent 62%
-    ),
-    linear-gradient(178deg, var(--color-deep) 0%, var(--color-deep-2) 100%);
+  background-image: linear-gradient(180deg, var(--color-deep) 0%, var(--color-deep-2) 100%);
   color: var(--color-deep-foreground);
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
-      linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
-    background-size: 64px 64px;
-    /* Fades out toward the bottom so the grid never competes with the copy
-     * sitting on it. */
-    mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
-    pointer-events: none;
-  }
+/* The brass hairline that closes a band. A separate utility, so only the
+ * bands that end against white carry it. */
+@utility brass-foot {
+  box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--color-brass) 70%, transparent);
 }
 
 /* Text colours that resolve against the dark band. */
@@ -373,24 +428,39 @@
 }
 
 /*
- * A card that responds to the pointer.
+ * A surface that responds to the pointer.
  *
- * The lift is 2px and the shadow change is one step. Anything more and a grid
- * of twelve service cards becomes a trampoline — dealer polish is restraint,
- * not enthusiasm.
+ * The hairline darkens and nothing moves. A lift-and-shadow on every card is
+ * the SaaS default; a dealer's showroom lights the thing you look at and
+ * leaves it where it is.
  */
 @utility card-lift {
   transition:
-    box-shadow 160ms ease,
     border-color 160ms ease,
-    transform 160ms ease;
+    background-color 160ms ease;
 
   @media (hover: hover) {
     &:hover {
-      border-color: var(--color-border-strong);
-      box-shadow: var(--elevation-2);
-      transform: translateY(-2px);
+      border-color: color-mix(in oklch, var(--color-primary) 42%, var(--color-border));
     }
+  }
+}
+
+/*
+ * A grid of cells divided by hairlines rather than gapped boxes: the 1px gap
+ * shows the border colour through. Used for the department index and anywhere
+ * else a set of equals should read as one object.
+ */
+@utility hairline-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  & > * {
+    background-color: var(--color-card);
   }
 }
 
@@ -420,7 +490,12 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: var(--elevation-1);
+
+  /* The input inside draws no ring of its own; the plate takes it. */
+  &:focus-within {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
 }
 
 @utility plate-band {
@@ -452,41 +527,36 @@
  *
  * One utility rather than per-section padding, so the vertical beat is
  * identical on twenty-six pages and a new page cannot drift out of time.
+ * Generous on purpose: space is the cheapest premium there is.
  */
 @utility section-y {
-  padding-block: 3.5rem;
+  padding-block: 4rem;
 
   @variant md {
-    padding-block: 4.5rem;
+    padding-block: 5.5rem;
   }
 
   @variant lg {
-    padding-block: 5.5rem;
+    padding-block: 7rem;
   }
 }
 
 @utility section-y-sm {
-  padding-block: 2.5rem;
+  padding-block: 2.75rem;
 
   @variant md {
-    padding-block: 3.25rem;
+    padding-block: 3.75rem;
   }
 }
 
-/* A hairline that carries a short accent lead-in — used above section
- * headings to give the grid a visible spine without a decorative rail on
- * every card. */
-@utility rule-accent {
-  border-top: 1px solid var(--color-border);
-  position: relative;
+/* The lede under a section heading: one measure, one colour, everywhere. */
+@utility lede {
+  max-width: 40rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-muted-foreground);
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 3rem;
-    height: 2px;
-    background: var(--color-accent);
+  .on-deep & {
+    color: var(--color-deep-muted);
   }
 }

@@ -9,8 +9,8 @@
  *
  * Rendered in Chromium rather than drawn by hand, so the card uses the site's
  * real typefaces and the result is regenerable when the strapline changes.
- * Google Fonts is attempted and falls back to a system stack, because a build
- * that needs the network to succeed is a build that fails on a bad day.
+ * The faces are the same self-hosted files the site serves, embedded as data
+ * URIs, so rendering needs no network at all.
  *
  *   node scripts/render-brand-assets.mjs
  */
@@ -18,7 +18,8 @@
 import { chromium } from "@playwright/test";
 
 import { launchOptions } from "./lib/chromium.mjs";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
 import { BUSINESS } from "../src/lib/business.ts";
@@ -26,48 +27,58 @@ import { BUSINESS } from "../src/lib/business.ts";
 const OUT = resolve(import.meta.dirname, "../public");
 mkdirSync(OUT, { recursive: true });
 
-const NAVY = "#1b2436";
-const BLUE = "#2f6fd0";
-const PAPER = "#f6f8fa";
+// The site's own tokens (src/styles.css): navy ground, brass hairline.
+const NAVY = "#0f1c2e";
+const NAVY_DEEP = "#0a1422";
+const BRASS = "#b08d57";
+const BRASS_LIGHT = "#d3b784";
+const MUTED = "#a9b4c4";
+
+const require = createRequire(import.meta.url);
+const font = (file) =>
+  `data:font/woff2;base64,${readFileSync(require.resolve(file)).toString("base64")}`;
+const FACES = `
+  @font-face { font-family: "Archivo Variable"; font-weight: 100 900; font-stretch: 62% 125%;
+    src: url(${font("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2")}) format("woff2"); }
+  @font-face { font-family: "Instrument Sans Variable"; font-weight: 400 700;
+    src: url(${font("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")}) format("woff2"); }`;
 
 const card = `<!doctype html><html><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  ${FACES}
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { width:1200px; height:630px; background:${NAVY}; color:#fff;
-         font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  body { width:1200px; height:630px; color:#fff;
+         background:linear-gradient(180deg, ${NAVY} 0%, ${NAVY_DEEP} 100%);
+         font-family:"Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
          display:flex; flex-direction:column; justify-content:center;
          padding:88px 96px; position:relative; overflow:hidden; }
-  .rule { position:absolute; left:0; top:0; width:14px; height:100%; background:${BLUE}; }
-  .glow { position:absolute; right:-160px; top:-160px; width:620px; height:620px; border-radius:50%;
-          background:radial-gradient(circle, rgba(47,111,208,.34), rgba(47,111,208,0) 70%); }
-  .eyebrow { font-size:23px; letter-spacing:.22em; text-transform:uppercase;
-             color:#9db4d6; font-weight:500; }
-  h1 { font-family:Archivo, Inter, sans-serif; font-weight:700; font-size:92px;
-       letter-spacing:-.028em; line-height:1; margin:26px 0 0; }
-  .prop { font-size:34px; line-height:1.32; color:#d6e0ef; margin-top:30px; max-width:15.5em; }
-  .foot { position:absolute; left:96px; bottom:74px; display:flex; align-items:center; gap:20px;
-          font-size:23px; color:#9db4d6; }
-  .dot { width:7px; height:7px; border-radius:50%; background:${BLUE}; }
+  .eyebrow { font-size:26px; color:${BRASS_LIGHT}; font-weight:500; }
+  h1 { font-family:"Archivo Variable", sans-serif; font-weight:620; font-stretch:125%;
+       font-size:84px; letter-spacing:.04em; line-height:1; margin:28px 0 0; }
+  .prop { font-size:34px; line-height:1.35; color:#dfe5ee; margin-top:34px; max-width:17em; }
+  .foot { position:absolute; left:96px; right:96px; bottom:72px; display:flex; gap:40px;
+          font-size:23px; color:${MUTED}; padding-top:26px;
+          border-top:1px solid rgba(255,255,255,.14); }
+  .brass { position:absolute; left:0; right:0; bottom:0; height:4px; background:${BRASS}; }
 </style></head><body>
-  <div class="rule"></div><div class="glow"></div>
   <p class="eyebrow">${BUSINESS.descriptor}</p>
-  <h1>${BUSINESS.name}</h1>
+  <h1>${BUSINESS.name.toUpperCase()}</h1>
   <p class="prop">${BUSINESS.proposition}</p>
-  <div class="foot"><span>${BUSINESS.phoneDisplay}</span><span class="dot"></span><span>${BUSINESS.siteUrl.replace(/^https?:\/\//, "")}</span></div>
+  <div class="foot"><span>${BUSINESS.phoneDisplay}</span><span>${BUSINESS.siteUrl.replace(/^https?:\/\//, "")}</span></div>
+  <div class="brass"></div>
 </body></html>`;
 
-/** The favicon: the initials on the brand blue, legible at 16px. */
+/** The favicon: the initials on navy over a brass bar, legible at 16px. */
 const mark = `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&display=swap" rel="stylesheet">
 <style>
+  ${FACES}
   * { margin:0; padding:0; }
-  body { width:256px; height:256px; background:${BLUE}; display:flex;
+  body { width:256px; height:256px; background:${NAVY}; display:flex; position:relative;
          align-items:center; justify-content:center;
-         font-family:Archivo, ui-sans-serif, system-ui, sans-serif; }
-  span { color:#fff; font-weight:700; font-size:150px; letter-spacing:-.05em; }
-</style></head><body><span>DP</span></body></html>`;
+         font-family:"Archivo Variable", ui-sans-serif, system-ui, sans-serif; }
+  span { color:#fff; font-weight:640; font-stretch:108%; font-size:116px; letter-spacing:-.01em; margin-top:-16px; }
+  i { position:absolute; left:52px; right:52px; bottom:46px; height:14px; background:${BRASS}; }
+</style></head><body><span>DP</span><i></i></body></html>`;
 
 /**
  * An ICO wrapping a single PNG.

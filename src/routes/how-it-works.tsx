@@ -86,19 +86,21 @@ function HowItWorksPage() {
           intro="No mystery, no waiting by the phone, no invoice that doesn't match the conversation."
         />
 
-        <div className="shell py-10 lg:py-14">
-          <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="shell section-y">
+          {/* A real sequence, so it is numbered — set in brass figures on a
+              hairline, read left to right like a job card. */}
+          <ol className="grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {STEPS.map((step) => (
-              <li key={step.n} className="rounded-lg border border-border bg-card p-6 shadow-card">
-                <p className="font-display text-3xl font-bold text-accent/30">{step.n}</p>
-                <h2 className="mt-3 font-display text-xl font-semibold">{step.title}</h2>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
+              <li key={step.n} className="border-t border-border pt-6">
+                <p className="figure text-[1.75rem] text-brass-ink [font-stretch:112%]">{step.n}</p>
+                <h2 className="mt-4 text-xl [font-stretch:100%]">{step.title}</h2>
+                <p className="mt-2.5 leading-relaxed text-muted-foreground">{step.body}</p>
               </li>
             ))}
           </ol>
 
-          <section className="mt-16" aria-labelledby="answers-heading">
-            <h2 id="answers-heading" className="font-display text-2xl md:text-3xl">
+          <section className="mt-24" aria-labelledby="answers-heading">
+            <h2 id="answers-heading" className="text-2xl md:text-[2rem]">
               The questions people actually ask
             </h2>
             <dl className="mt-6 divide-y divide-border rounded-lg border border-border">
@@ -116,18 +118,16 @@ function HowItWorksPage() {
             </p>
           </section>
 
-          <section className="mt-16 rounded-lg bg-primary p-8 text-primary-foreground lg:p-10">
-            <h2 className="font-display text-2xl text-primary-foreground md:text-3xl">
-              Ready when you are
-            </h2>
-            <p className="mt-3 max-w-2xl text-primary-foreground/80">
+          <section className="band-deep on-deep mt-24 rounded-lg border-t-[3px] border-brass p-8 lg:p-12">
+            <h2 className="text-2xl md:text-[2rem]">Ready when you are</h2>
+            <p className="lede mt-4">
               Building a request takes a couple of minutes and commits you to nothing.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="accent">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" variant="inverse">
                 <Link to="/quote">Build a quote</Link>
               </Button>
-              <WhatsAppButton size="lg" label="Just ask us" source="how-it-works" />
+              <WhatsAppButton size="lg" tone="deep" label="Just ask us" source="how-it-works" />
             </div>
           </section>
         </div>

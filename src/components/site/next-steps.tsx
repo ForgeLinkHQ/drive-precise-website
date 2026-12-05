@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { Button } from "@/components/ui/button";
@@ -46,33 +46,26 @@ export function NextSteps({
   return (
     <section
       aria-labelledby="next-heading"
-      className="section-y border-t border-border bg-secondary/50"
+      className="section-y border-t border-border bg-secondary"
     >
       <div className="shell">
         <div className="max-w-2xl">
-          <h2 id="next-heading" className="font-display text-2xl md:text-3xl">
+          <h2 id="next-heading" className="text-2xl md:text-[2rem]">
             {heading}
           </h2>
-          {intro && <p className="mt-3 text-muted-foreground">{intro}</p>}
+          {intro && <p className="lede mt-4">{intro}</p>}
         </div>
 
         {links.length > 0 && (
-          <ul className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="hairline-grid mt-10 md:grid-cols-2 lg:grid-cols-3">
             {links.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="flex">
                 {link.to === "/services/$category" ? (
-                  <Link
-                    to={link.to}
-                    params={link.params}
-                    className="card-lift group flex h-full flex-col rounded-lg border border-border bg-card p-5 shadow-card"
-                  >
+                  <Link to={link.to} params={link.params} className={CELL}>
                     <NextCardBody label={link.label} description={link.description} />
                   </Link>
                 ) : (
-                  <Link
-                    to={link.to}
-                    className="card-lift group flex h-full flex-col rounded-lg border border-border bg-card p-5 shadow-card"
-                  >
+                  <Link to={link.to} className={CELL}>
                     <NextCardBody label={link.label} description={link.description} />
                   </Link>
                 )}
@@ -81,12 +74,9 @@ export function NextSteps({
           </ul>
         )}
 
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <Link to="/quote">
-              Build a quote
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            <Link to="/quote">Build a quote</Link>
           </Button>
           <WhatsAppButton
             size="lg"
@@ -100,16 +90,22 @@ export function NextSteps({
   );
 }
 
+/** One cell of the hairline grid. The whole cell is the link, so it carries
+ * no separate "Open" label — the chevron says it goes somewhere. */
+const CELL = "group flex w-full flex-col p-6 transition-colors hover:bg-secondary/70 lg:p-7";
+
 function NextCardBody({ label, description }: { label: string; description: string }) {
   return (
     <>
-      <span className="font-display text-lg font-semibold group-hover:text-accent">{label}</span>
-      <span className="mt-1.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-        {description}
+      <span className="flex items-center justify-between gap-3 font-display text-lg font-semibold">
+        {label}
+        <ChevronRight
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+          aria-hidden="true"
+        />
       </span>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-        Open
-        <ArrowRight className="size-3.5" aria-hidden="true" />
+      <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">
+        {description}
       </span>
     </>
   );

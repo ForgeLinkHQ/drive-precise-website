@@ -95,9 +95,7 @@ function PackageCard({ pkg, services }: { pkg: ServicePackage; services: Service
 
       {contents.length > 0 && (
         <>
-          <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            What's in it
-          </h3>
+          <h3 className="mt-6 text-sm font-medium text-brass-ink">What's in it</h3>
           <ul className="mt-3 space-y-2">
             {contents.map((service) => (
               <li key={service.id} className="flex gap-3 text-sm">

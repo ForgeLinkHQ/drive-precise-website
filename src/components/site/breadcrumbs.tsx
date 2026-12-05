@@ -24,26 +24,29 @@ export type Crumb =
 export function Breadcrumbs({ trail, current }: { trail: Crumb[]; current: ReactNode }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground [.on-deep_&]:text-deep-muted">
         {trail.map((crumb) => (
           <li key={crumb.label} className="flex items-center gap-1.5">
             {crumb.to === "/services/$category" ? (
               <Link
                 to={crumb.to}
                 params={crumb.params}
-                className="underline-offset-4 hover:text-accent hover:underline"
+                className="underline-offset-4 hover:text-foreground hover:underline"
               >
                 {crumb.label}
               </Link>
             ) : (
-              <Link to={crumb.to} className="underline-offset-4 hover:text-accent hover:underline">
+              <Link
+                to={crumb.to}
+                className="underline-offset-4 hover:text-foreground hover:underline"
+              >
                 {crumb.label}
               </Link>
             )}
             <ChevronRight className="size-3.5 opacity-50" aria-hidden="true" />
           </li>
         ))}
-        <li aria-current="page" className="text-foreground">
+        <li aria-current="page" className="text-foreground [.on-deep_&]:text-deep-foreground">
           {current}
         </li>
       </ol>

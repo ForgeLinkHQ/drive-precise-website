@@ -65,9 +65,9 @@ function CookiesPage() {
 
       <h2>Third parties</h2>
       <p>
-        This site loads fonts from Google Fonts, which means your browser makes a request to
-        Google's servers. No cookie is set by that request. Our hosting and database providers
-        (Vercel and Supabase) do not set advertising cookies.
+        The fonts on this site are served from our own domain, so loading a page makes no request to
+        Google or any other font service. Our hosting and database providers (Vercel and Supabase)
+        do not set advertising cookies.
       </p>
       <p>
         If you choose to message us on WhatsApp, that happens in WhatsApp and is subject to their

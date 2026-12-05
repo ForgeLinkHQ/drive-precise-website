@@ -19,6 +19,7 @@ import { BUSINESS, HEADLINE_AREAS } from "@/lib/business";
 import { telHref } from "@/lib/contact-links";
 import { trackEvent } from "@/lib/analytics";
 import { CATEGORY_LABEL, CATEGORY_ORDER, CATEGORY_SLUG } from "@/lib/services";
+import { cn } from "@/lib/utils";
 
 /**
  * The site header.
@@ -70,26 +71,31 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
         {/* Utility strip — desktop only. On a phone the fixed bottom bar and
-            the menu already carry these, and a second strip eats the fold. */}
-        <div className="hidden border-b border-border/70 bg-secondary/60 lg:block">
-          <div className="shell flex h-9 items-center justify-between text-xs">
-            <p className="text-muted-foreground">
+            the menu already carry these, and a second strip eats the fold.
+            Navy, so the page opens on the brand colour before the hero has
+            even started. */}
+        <div className="on-deep hidden bg-deep text-deep-muted lg:block">
+          <div className="shell flex h-9 items-center justify-between text-[13px]">
+            <p>
               Mobile BMW specialist covering{" "}
-              <Link to="/service-areas" className="font-medium text-foreground hover:text-accent">
+              <Link
+                to="/service-areas"
+                className="text-deep-foreground underline decoration-white/30 underline-offset-4 hover:decoration-brass-light"
+              >
                 {HEADLINE_AREAS.slice(0, 4).join(", ")}
               </Link>{" "}
               and across Surrey
             </p>
-            <div className="flex items-center gap-5">
-              <Link to="/service-areas" className="text-muted-foreground hover:text-accent">
+            <div className="flex items-center gap-6">
+              <Link to="/service-areas" className="hover:text-deep-foreground">
                 Check your postcode
               </Link>
               <a
                 href={telHref(BUSINESS.phone)}
                 onClick={() => trackEvent("whatsapp_clicked", { meta: { source: "header-strip" } })}
-                className="inline-flex items-center gap-1.5 font-medium hover:text-accent"
+                className="inline-flex items-center gap-1.5 font-medium text-deep-foreground hover:text-brass-light"
               >
                 <Phone className="size-3.5" aria-hidden="true" />
                 {BUSINESS.phoneDisplay}
@@ -98,14 +104,13 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <div className="shell flex items-center justify-between gap-4 py-3 lg:py-4">
-          <Link to="/" className="flex flex-col leading-none" aria-label="Drive Precise, home">
-            <span className="font-display text-lg font-bold tracking-tight text-primary lg:text-xl">
-              DRIVE PRECISE
+        <div className="shell flex items-center justify-between gap-4 py-3.5 lg:py-5">
+          <Link to="/" className="group flex min-h-11 flex-col justify-center leading-none">
+            <Wordmark />
+            <span className="mt-1.5 text-[11px] text-muted-foreground lg:text-xs">
+              {BUSINESS.descriptor}
             </span>
-            <span className="mt-1 text-[10px] tracking-[0.15em] text-muted-foreground uppercase lg:text-[11px]">
-              Independent Mobile BMW Specialist
-            </span>
+            <span className="sr-only">, home</span>
           </Link>
 
           <MainNav />
@@ -113,7 +118,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <a
               href={telHref(BUSINESS.phone)}
-              className="tap inline-flex items-center justify-center rounded-md text-foreground/70 hover:text-accent lg:hidden"
+              className="tap inline-flex items-center justify-center rounded-md text-foreground/75 hover:text-foreground lg:hidden"
               aria-label={`Call Drive Precise on ${BUSINESS.phoneDisplay}`}
               onClick={() => trackEvent("whatsapp_clicked", { meta: { source: "header-mobile" } })}
             >
@@ -123,12 +128,18 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="tap inline-flex items-center justify-center gap-2 rounded-md px-2 text-foreground/70 hover:text-accent lg:border lg:border-border lg:px-3 lg:text-sm lg:text-muted-foreground lg:hover:border-accent"
-              aria-label="Search services"
+              className="tap inline-flex items-center justify-center gap-2 rounded-md px-2 text-foreground/75 hover:text-foreground lg:border lg:border-border lg:px-3.5 lg:text-sm lg:text-muted-foreground lg:hover:border-border-strong lg:hover:text-foreground"
+              aria-keyshortcuts="Meta+K Control+K"
             >
               <Search className="size-5 lg:size-4" aria-hidden="true" />
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground xl:inline">
+              {/* The visible word starts the accessible name (WCAG 2.5.3), so a
+                  voice user can say "click Search". */}
+              <span className="sr-only lg:not-sr-only">Search</span>
+              <span className="sr-only"> services</span>
+              <kbd
+                aria-hidden="true"
+                className="hidden rounded-sm border border-border bg-secondary px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground xl:inline"
+              >
                 ⌘K
               </kbd>
             </button>
@@ -138,7 +149,7 @@ export function SiteHeader() {
                 Get a quote
                 {count > 0 && (
                   <span
-                    className="tabular ml-1 rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs"
+                    className="tabular ml-1 rounded-sm bg-brass-light px-1.5 py-0.5 text-xs font-semibold text-primary"
                     aria-label={`${count} ${count === 1 ? "item" : "items"} in your request`}
                   >
                     {count}
@@ -156,7 +167,7 @@ export function SiteHeader() {
               <Menu className="size-6" aria-hidden="true" />
               {count > 0 && (
                 <span
-                  className="absolute top-1.5 right-1 size-2 rounded-full bg-accent"
+                  className="absolute top-1.5 right-1 size-2 rounded-full bg-brass"
                   aria-hidden="true"
                 />
               )}
@@ -175,9 +186,7 @@ export function SiteHeader() {
           </DialogHeader>
 
           <DialogBody className="px-0 py-0">
-            <p className="px-5 pt-4 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              Services
-            </p>
+            <p className="px-5 pt-5 pb-2 text-[13px] font-medium text-brass-ink">Services</p>
             <ul>
               {CATEGORY_ORDER.map((category) => (
                 <li key={category}>
@@ -210,16 +219,14 @@ export function SiteHeader() {
                 <Link
                   to="/services"
                   onClick={() => setMenuOpen(false)}
-                  className="flex min-h-[52px] items-center border-b border-border/60 px-5 text-[15px] font-medium text-accent"
+                  className="flex min-h-[52px] items-center border-b border-border/60 px-5 text-[15px] font-medium text-accent underline decoration-accent/30 underline-offset-4"
                 >
                   Every service, with prices
                 </Link>
               </li>
             </ul>
 
-            <p className="px-5 pt-5 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              Drive Precise
-            </p>
+            <p className="px-5 pt-6 pb-2 text-[13px] font-medium text-brass-ink">Drive Precise</p>
             <ul>
               {MOBILE_LINKS.map((link) => (
                 <li key={link.to}>
@@ -248,7 +255,7 @@ export function SiteHeader() {
               href={telHref(BUSINESS.phone)}
               className="flex min-h-11 items-center justify-center gap-2 text-sm font-medium"
             >
-              <Phone className="size-4 text-accent" aria-hidden="true" />
+              <Phone className="size-4 text-brass-ink" aria-hidden="true" />
               {BUSINESS.phoneDisplay}
             </a>
           </DialogFooter>
@@ -257,5 +264,23 @@ export function SiteHeader() {
 
       <SearchOverlay open={searchOpen} onOpenChange={setSearchOpen} />
     </>
+  );
+}
+
+/**
+ * The wordmark, set rather than drawn: Archivo at its widest, which is what
+ * gives a name on a dealer's fascia its stance. Capitals here are the logo,
+ * not a label style — this is the one place they belong.
+ */
+export function Wordmark({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        "font-display text-[1.05rem] leading-none font-[620] tracking-[0.06em] text-primary [font-stretch:125%] lg:text-[1.2rem]",
+        className,
+      )}
+    >
+      DRIVE PRECISE
+    </span>
   );
 }

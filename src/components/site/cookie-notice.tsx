@@ -40,20 +40,24 @@ export function CookieNotice() {
       aria-label="Cookie notice"
       // bottom-20 on mobile keeps it clear of the fixed bottom bar; without it
       // the dismiss button sits underneath "WhatsApp" and cannot be pressed.
-      className="fixed inset-x-0 bottom-[5.5rem] z-30 mx-auto max-w-3xl px-4 lg:bottom-4"
+      className="fixed inset-x-0 bottom-[5.5rem] z-30 mx-auto max-w-3xl px-4 lg:inset-x-auto lg:bottom-6 lg:left-6 lg:mx-0 lg:max-w-xl lg:px-0"
     >
-      <div className="rounded-xl border border-border bg-card p-4 shadow-panel">
-        <p className="text-sm leading-relaxed">
+      <div className="on-deep flex flex-col gap-4 rounded-lg border-t-2 border-brass bg-deep p-5 shadow-panel sm:flex-row sm:items-end">
+        <p className="text-sm leading-relaxed text-deep-muted">
           We don't use advertising or tracking cookies. We store your part-built quote on your own
           device so you don't lose it, and we count visits without identifying anyone.{" "}
-          <a href="/legal/cookies" className="underline underline-offset-4 hover:text-accent">
+          <a
+            href="/legal/cookies"
+            className="text-deep-foreground underline decoration-white/30 underline-offset-4 hover:decoration-brass-light"
+          >
             Read the detail
           </a>
           .
         </p>
-        <div className="mt-3 flex justify-end">
+        <div className="flex shrink-0 justify-end">
           <Button
             size="sm"
+            variant="inverse"
             onClick={() => {
               try {
                 window.localStorage.setItem(DISMISSED_KEY, "1");

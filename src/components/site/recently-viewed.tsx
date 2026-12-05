@@ -26,7 +26,7 @@ export function RecentlyViewed({ exclude }: { exclude?: string }) {
     <section aria-labelledby="recent-heading">
       <h2
         id="recent-heading"
-        className="flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+        className="flex items-center gap-2 text-sm font-medium text-brass-ink"
       >
         <History className="size-3.5" aria-hidden="true" />
         You were looking at

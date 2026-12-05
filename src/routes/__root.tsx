@@ -10,6 +10,11 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
+// The two faces the first screen needs, preloaded so the headline doesn't
+// reflow when the font lands. Same files the stylesheet's @font-face rules
+// point at, so Vite emits each once.
+import displayFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+import textFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { MobileBar } from "@/components/site/mobile-bar";
@@ -30,17 +35,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "BMW servicing, maintenance and repairs at your home or workplace. Independent mobile BMW specialist covering Hampshire and Surrey. Build your quote online in a couple of minutes.",
       },
-      { name: "theme-color", content: "#1B2A4A" },
+      { name: "theme-color", content: "#0F1C2E" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Fonts are self-hosted: no request leaves this origin to render a page.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap",
+        rel: "preload",
+        href: displayFont,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
+      { rel: "preload", href: textFont, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
