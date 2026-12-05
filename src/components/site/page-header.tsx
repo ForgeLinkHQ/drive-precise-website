@@ -33,22 +33,21 @@ export function PageHeader({
   const deep = tone === "deep";
 
   return (
-    <div className={cn(deep ? "band-deep on-deep" : "border-b border-border bg-secondary/50")}>
-      <div className="shell py-10 lg:py-14">
-        {breadcrumbs && <div className="mb-6">{breadcrumbs}</div>}
-        {eyebrow && <p className={cn("eyebrow", deep && "text-accent")}>{eyebrow}</p>}
-        <h1 className="mt-3 max-w-3xl text-4xl md:text-5xl">{title}</h1>
-        {intro && (
-          <p
-            className={cn(
-              "mt-5 max-w-2xl text-lg leading-relaxed",
-              deep ? "muted-on-deep" : "text-muted-foreground",
-            )}
-          >
-            {intro}
-          </p>
-        )}
-        {children && <div className="mt-8">{children}</div>}
+    <div className={cn(deep ? "band-deep on-deep" : "border-b border-border bg-secondary")}>
+      <div className="shell pt-8 pb-12 lg:pt-10 lg:pb-20">
+        {breadcrumbs && <div className="mb-10 lg:mb-14">{breadcrumbs}</div>}
+        {!breadcrumbs && <div className="h-4 lg:h-8" aria-hidden="true" />}
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h1
+          className={cn(
+            "max-w-4xl text-[2.375rem] md:text-5xl lg:text-[3.5rem]",
+            eyebrow && "mt-4",
+          )}
+        >
+          {title}
+        </h1>
+        {intro && <p className="lede mt-6 text-lg">{intro}</p>}
+        {children && <div className="mt-9">{children}</div>}
       </div>
     </div>
   );

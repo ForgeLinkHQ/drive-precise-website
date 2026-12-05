@@ -47,30 +47,27 @@ const REASONS = [
 export function TrustPanel() {
   return (
     <section aria-labelledby="trust-heading">
-      <div className="rule-accent pt-8">
-        <h2 id="trust-heading" className="font-display text-3xl md:text-4xl">
-          Why people call us back
-        </h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          We're a small operation looking after families, their kids' first cars and the odd
-          enthusiast. That only works if you'd recommend us, so the whole thing is built around
-          being worth recommending.
-        </p>
-      </div>
+      <h2 id="trust-heading" className="text-3xl md:text-[2.5rem]">
+        Why people call us back
+      </h2>
+      <p className="lede mt-4">
+        We're a small operation looking after families, their kids' first cars and the odd
+        enthusiast. That only works if you'd recommend us, so the whole thing is built around being
+        worth recommending.
+      </p>
 
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      {/* Four promises on hairlines, not four boxes: they are statements to
+          read, not objects to click. */}
+      <div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
         {REASONS.map((reason) => (
-          <article
-            key={reason.title}
-            className="card-lift rounded-lg border border-border bg-card p-6 shadow-card"
-          >
-            <reason.icon className="size-6 text-accent" aria-hidden="true" />
-            <h3 className="mt-4 font-display text-lg font-semibold">{reason.title}</h3>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{reason.body}</p>
+          <article key={reason.title} className="border-t border-border pt-7">
+            <reason.icon className="size-5 text-brass-ink" strokeWidth={1.75} aria-hidden="true" />
+            <h3 className="mt-4 text-xl">{reason.title}</h3>
+            <p className="mt-2.5 max-w-lg leading-relaxed text-muted-foreground">{reason.body}</p>
             {reason.to && (
               <Link
                 to={reason.to}
-                className="mt-4 inline-block text-sm font-medium text-accent underline-offset-4 hover:underline"
+                className="mt-4 inline-block text-sm font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
               >
                 {reason.linkLabel}
               </Link>

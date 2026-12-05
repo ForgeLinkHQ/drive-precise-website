@@ -104,7 +104,7 @@ function PartnersPage() {
           {/* Always rendered, whether or not a single partner has been signed.
               This is what the page is actually about. */}
           <section className="mt-14" aria-labelledby="arrange-heading">
-            <h2 id="arrange-heading" className="font-display text-2xl md:text-3xl">
+            <h2 id="arrange-heading" className="text-2xl md:text-[2rem]">
               What we can arrange
             </h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +127,7 @@ function PartnersPage() {
               honest answer while the network is being built is silence. */}
           {!loading && grouped.length > 0 && (
             <section className="mt-14" aria-labelledby="named-heading">
-              <h2 id="named-heading" className="font-display text-2xl md:text-3xl">
+              <h2 id="named-heading" className="text-2xl md:text-[2rem]">
                 The businesses we use
               </h2>
               <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -137,7 +137,7 @@ function PartnersPage() {
               <div className="mt-6 space-y-10">
                 {grouped.map(({ category, partners: list }) => (
                   <div key={category}>
-                    <h3 className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+                    <h3 className="text-sm font-medium text-brass-ink">
                       {PARTNER_LABEL[category]}
                     </h3>
                     <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -181,7 +181,7 @@ function PartnersPage() {
           )}
 
           <section className="mt-14" aria-labelledby="how-heading">
-            <h2 id="how-heading" className="font-display text-2xl md:text-3xl">
+            <h2 id="how-heading" className="text-2xl md:text-[2rem]">
               How it works
             </h2>
             <ul className="mt-6 max-w-2xl space-y-4 text-muted-foreground">

@@ -130,9 +130,7 @@ function SearchPage() {
                           className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-5 hover:border-accent"
                         >
                           <div>
-                            <p className="text-xs font-medium uppercase tracking-wide text-accent">
-                              Package
-                            </p>
+                            <p className="text-[13px] font-medium text-brass-ink">Package</p>
                             <h3 className="mt-1 font-display text-lg font-semibold">
                               {result.pkg.name}
                             </h3>
@@ -155,9 +153,7 @@ function SearchPage() {
                         params={{ category: CATEGORY_SLUG[result.category] }}
                         className="block rounded-lg border border-border bg-card p-5 hover:border-accent"
                       >
-                        <p className="text-xs font-medium uppercase tracking-wide text-accent">
-                          Section
-                        </p>
+                        <p className="text-[13px] font-medium text-brass-ink">Section</p>
                         <h3 className="mt-1 font-display text-lg font-semibold">
                           {CATEGORY_LABEL[result.category]}
                         </h3>

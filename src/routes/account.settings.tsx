@@ -55,7 +55,7 @@ function Settings() {
             name="name"
             defaultValue={account.name}
             autoComplete="name"
-            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+            className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
           />
         </label>
         <label className="text-sm">
@@ -65,7 +65,7 @@ function Settings() {
             defaultValue={account.phone ?? ""}
             autoComplete="tel"
             inputMode="tel"
-            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+            className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
           />
         </label>
         <label className="text-sm sm:col-span-2">
@@ -74,7 +74,7 @@ function Settings() {
             name="address"
             defaultValue={account.address ?? ""}
             autoComplete="street-address"
-            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
+            className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5"
           />
         </label>
         <label className="text-sm">
@@ -83,7 +83,7 @@ function Settings() {
             name="postcode"
             defaultValue={account.postcode ?? ""}
             autoComplete="postal-code"
-            className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2 uppercase"
+            className="mt-1 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 uppercase"
           />
         </label>
         <div className="flex items-end">

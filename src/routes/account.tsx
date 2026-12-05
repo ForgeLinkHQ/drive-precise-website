@@ -165,7 +165,7 @@ function NameStep() {
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-2 w-full rounded-md border border-border bg-background px-3 py-2 text-base"
+            className="mt-2 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-base"
           />
         )}
       </Field>

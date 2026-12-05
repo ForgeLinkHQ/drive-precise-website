@@ -122,10 +122,7 @@ function isExpectedNoise(text) {
     text.includes("ERR_ADDRESS_UNREACHABLE") ||
     text.includes("ERR_NAME_NOT_RESOLVED") ||
     text.includes("Failed to load resource") ||
-    text.includes("net::ERR") ||
-    // Google Fonts is blocked by the CSP in some sandboxes; irrelevant here.
-    text.includes("fonts.googleapis.com") ||
-    text.includes("fonts.gstatic.com")
+    text.includes("net::ERR")
   );
 }
 

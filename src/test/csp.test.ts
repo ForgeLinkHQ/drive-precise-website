@@ -92,3 +92,27 @@ describe("the policy the site already depended on still holds", () => {
     expect(cspValue()).toContain("upgrade-insecure-requests");
   });
 });
+
+/*
+ * Fonts are self-hosted from @fontsource-variable, so the page makes no
+ * request to Google to render. That removed a third party from the cookie
+ * page's disclosure, and it only stays true if the policy refuses the old
+ * hosts — otherwise a stray <link> to Google Fonts would quietly work again
+ * and the cookie page would be wrong.
+ */
+describe("fonts come from this origin", () => {
+  it("admits no third-party stylesheet host", () => {
+    expect(directive("style-src")?.filter((s) => s.startsWith("http"))).toEqual([]);
+  });
+
+  it("admits no third-party font host", () => {
+    expect(directive("font-src")?.filter((s) => s.startsWith("http"))).toEqual([]);
+    expect(cspValue()).not.toContain("fonts.googleapis.com");
+    expect(cspValue()).not.toContain("fonts.gstatic.com");
+  });
+
+  it("is not undone by the document head", () => {
+    const root = readFileSync(join(REPO, "src/routes/__root.tsx"), "utf8");
+    expect(root).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+  });
+});

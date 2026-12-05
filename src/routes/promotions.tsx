@@ -73,29 +73,25 @@ function PromotionsPage() {
       <main id="main" className="flex-1 pb-mobile-bar">
         {/* The navy band the rest of the site uses for its own voice. A
             promotions page earns one; it does not earn a different design. */}
-        <section className="band-deep">
+        <section className="band-deep on-deep">
           <div className="shell section-y">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-accent">
-              {SEASON_LABEL[season] ?? "This time of year"}
-            </p>
-            <h1 className="mt-3 max-w-3xl text-3xl md:text-4xl lg:text-5xl">
+            <p className="eyebrow">{SEASON_LABEL[season] ?? "This time of year"}</p>
+            <h1 className="mt-4 max-w-4xl text-[2.375rem] md:text-5xl lg:text-[3.5rem]">
               {featured ? featured.headline : prompt.headline}
             </h1>
-            <p className="muted-on-deep mt-4 max-w-2xl text-lg">
+            <p className="lede mt-6 text-lg">
               {featured ? (featured.reason ?? prompt.body) : prompt.body}
             </p>
 
             {featured && (
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <p className="flex items-baseline gap-3">
-                  <span className="font-display text-4xl font-bold">
-                    {formatGbp(featured.priceGbp)}
-                  </span>
+                  <span className="figure text-4xl">{formatGbp(featured.priceGbp)}</span>
                   <span className="muted-on-deep text-lg line-through">
                     {formatGbp(featured.wasGbp)}
                   </span>
                 </p>
-                <Button asChild size="lg">
+                <Button asChild size="lg" variant="inverse">
                   <Link
                     to="/quote"
                     search={{ add: featured.serviceId }}
@@ -107,8 +103,8 @@ function PromotionsPage() {
               </div>
             )}
             {!featured && !loading && (
-              <div className="mt-7">
-                <Button asChild size="lg">
+              <div className="mt-9">
+                <Button asChild size="lg" variant="inverse">
                   <Link to="/checks">See what a check covers</Link>
                 </Button>
               </div>
@@ -120,7 +116,7 @@ function PromotionsPage() {
           {/* Live offers. Absent entirely when there are none — no apology. */}
           {promotions.length > 0 && (
             <section aria-labelledby="offers-heading">
-              <h2 id="offers-heading" className="font-display text-2xl md:text-3xl">
+              <h2 id="offers-heading" className="text-2xl md:text-[2rem]">
                 On at the moment
               </h2>
               <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -141,7 +137,7 @@ function PromotionsPage() {
             className={promotions.length > 0 ? "mt-14" : ""}
             aria-labelledby="season-heading"
           >
-            <h2 id="season-heading" className="font-display text-2xl md:text-3xl">
+            <h2 id="season-heading" className="text-2xl md:text-[2rem]">
               Worth doing this time of year
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">

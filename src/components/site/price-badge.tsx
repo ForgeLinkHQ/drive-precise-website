@@ -33,10 +33,10 @@ export function PriceBadge({
     <div className={className}>
       <p
         className={cn(
-          "font-display font-semibold tracking-tight",
+          "figure text-foreground",
           size === "sm" && "text-base",
-          size === "md" && "text-xl",
-          size === "lg" && "text-3xl",
+          size === "md" && "text-[1.3rem]",
+          size === "lg" && "text-[2rem] [font-stretch:108%]",
           isQuote && "text-muted-foreground",
           isQuote && size === "lg" && "text-xl",
         )}

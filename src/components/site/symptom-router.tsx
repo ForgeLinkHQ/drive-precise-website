@@ -19,42 +19,47 @@ import { trackEvent } from "@/lib/analytics";
  */
 export function SymptomRouter() {
   return (
-    <section aria-labelledby="symptom-heading">
-      <h2 id="symptom-heading" className="font-display text-3xl md:text-4xl">
-        What does your car need?
-      </h2>
-      <p className="mt-3 max-w-2xl text-base text-muted-foreground">
-        You don't need to know what the part is called. Pick whichever of these sounds most like
-        your car and we'll point you at the right next step.
-      </p>
+    <section aria-labelledby="symptom-heading" className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-40">
+          <h2 id="symptom-heading" className="text-3xl md:text-[2.5rem]">
+            What does your car need?
+          </h2>
+          <p className="lede mt-4">
+            You don't need to know what the part is called. Pick whichever of these sounds most like
+            your car and we'll point you at the right next step.
+          </p>
+          <p className="mt-6 max-w-sm border-l-2 border-brass pl-4 text-sm leading-relaxed text-muted-foreground">
+            This points you towards the right check. It isn't a diagnosis, and what's actually wrong
+            gets worked out when someone looks at the car.
+          </p>
+        </div>
+      </div>
 
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* A list of plain sentences on hairlines, read like a menu rather than
+          scanned like a grid of tiles. */}
+      <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
         {SYMPTOM_OPTIONS.map((option) => (
           <li key={option.id}>
             <SymptomLink option={option}>
               <span>
-                <span className="block font-medium">{option.label}</span>
+                <span className="block font-medium text-foreground">{option.label}</span>
                 <span className="mt-0.5 block text-sm text-muted-foreground">{option.helper}</span>
               </span>
               <ChevronRight
-                className="size-5 shrink-0 text-muted-foreground group-hover:text-accent"
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
                 aria-hidden="true"
               />
             </SymptomLink>
           </li>
         ))}
       </ul>
-
-      <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-        This points you towards the right check. It isn't a diagnosis, and what's actually wrong
-        gets worked out when someone looks at the car.
-      </p>
     </section>
   );
 }
 
 const LINK_CLASS =
-  "card-lift group flex min-h-[76px] w-full items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-left shadow-card hover:border-accent";
+  "group flex min-h-[76px] w-full items-center justify-between gap-4 border-b border-border py-4 text-left transition-colors hover:border-primary/50";
 
 /**
  * One option, as a typed router link.

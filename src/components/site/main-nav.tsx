@@ -27,10 +27,14 @@ const LINKS = [
   { to: "/about", label: "About" },
 ] as const;
 
-const PANEL_ITEM = "group block rounded-lg p-3 transition-colors hover:bg-secondary";
+const PANEL_ITEM = "group block rounded-md p-3 transition-colors hover:bg-secondary";
 
+/* Hover darkens; the current page carries a brass underline. Colour alone
+ * would be the only cue for "you are here", which §49 rules out. */
 const triggerClass =
-  "inline-flex items-center gap-1 rounded-md px-1 py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-accent data-[state=open]:text-accent";
+  "inline-flex items-center gap-1 rounded-md px-1 py-2 text-sm font-medium text-foreground/75 transition-colors hover:text-foreground data-[state=open]:text-foreground";
+
+const ACTIVE = "text-foreground underline decoration-brass decoration-2 underline-offset-[10px]";
 
 export function MainNav() {
   return (
@@ -52,7 +56,7 @@ export function MainNav() {
               "data-[motion=to-start]:animate-out data-[motion=to-end]:animate-out",
             )}
           >
-            <div className="rounded-xl border border-border bg-popover p-4 shadow-panel">
+            <div className="rounded-lg border border-border border-t-2 border-t-brass bg-popover p-4 shadow-panel">
               <ul className="grid grid-cols-2 gap-1">
                 {CATEGORY_ORDER.map((category) => (
                   <li key={category}>
@@ -93,10 +97,7 @@ export function MainNav() {
 
               <div className="mt-3 grid grid-cols-2 gap-1 border-t border-border pt-3">
                 <NavigationMenu.Link asChild>
-                  <Link
-                    to="/services"
-                    className="group block rounded-lg p-3 transition-colors hover:bg-secondary"
-                  >
+                  <Link to="/services" className={PANEL_ITEM}>
                     <span className="block text-sm font-semibold group-hover:text-accent">
                       Every service, with prices
                     </span>
@@ -106,10 +107,7 @@ export function MainNav() {
                   </Link>
                 </NavigationMenu.Link>
                 <NavigationMenu.Link asChild>
-                  <Link
-                    to="/packages"
-                    className="group block rounded-lg p-3 transition-colors hover:bg-secondary"
-                  >
+                  <Link to="/packages" className={PANEL_ITEM}>
                     <span className="block text-sm font-semibold group-hover:text-accent">
                       Packages
                     </span>
@@ -128,8 +126,8 @@ export function MainNav() {
             <NavigationMenu.Link asChild>
               <Link
                 to={link.to}
-                className="text-sm font-medium text-foreground/75 transition-colors hover:text-accent"
-                activeProps={{ className: "text-accent" }}
+                className="text-sm font-medium text-foreground/75 transition-colors hover:text-foreground"
+                activeProps={{ className: ACTIVE }}
               >
                 {link.label}
               </Link>

@@ -116,15 +116,13 @@ function ContactPage() {
             </section>
           </div>
 
-          <section className="mt-14 rounded-lg bg-primary p-8 text-primary-foreground lg:p-10">
-            <h2 className="font-display text-2xl text-primary-foreground">
-              Know roughly what you need?
-            </h2>
-            <p className="mt-3 max-w-2xl text-primary-foreground/80">
+          <section className="band-deep on-deep mt-20 rounded-lg border-t-[3px] border-brass p-8 lg:p-12">
+            <h2 className="text-2xl md:text-[2rem]">Know roughly what you need?</h2>
+            <p className="lede mt-4">
               Build a request instead. It takes a couple of minutes and means we can come back with
               an actual price rather than a conversation about what you might want.
             </p>
-            <Button asChild size="lg" variant="accent" className="mt-6">
+            <Button asChild size="lg" variant="inverse" className="mt-8">
               <Link to="/quote">Build a quote</Link>
             </Button>
           </section>

@@ -27,21 +27,21 @@ const FINDINGS = [
     grade: "Green",
     heading: "Good",
     body: "No work recommended. If something is fine, we say it's fine.",
-    className: "border-status-good/50 bg-status-good/8",
+    className: "border-t-status-good",
     dot: "bg-status-good",
   },
   {
     grade: "Amber",
     heading: "Monitor",
     body: "Not urgent. We tell you what we measured, roughly when it will need doing, and what it is likely to cost so you can plan.",
-    className: "border-status-monitor/50 bg-status-monitor/8",
+    className: "border-t-status-monitor",
     dot: "bg-status-monitor",
   },
   {
     grade: "Red",
     heading: "Action recommended",
     body: "Worth doing something about, and we show you why: the measurement, the photo, the reason. Never a recommendation you have to take on trust.",
-    className: "border-status-action/50 bg-status-action/8",
+    className: "border-t-status-action",
     dot: "bg-status-action",
   },
 ];
@@ -60,35 +60,39 @@ function ChecksPage() {
           intro="Before you spend anything. Every check produces written findings marked green, amber or red, with the measurements behind them, so you can decide rather than be told."
         />
 
-        <section
-          className="mx-auto max-w-7xl px-4 py-10 lg:px-8 lg:py-14"
-          aria-labelledby="findings-heading"
-        >
-          <h2 id="findings-heading" className="font-display text-2xl md:text-3xl">
+        <section className="shell section-y" aria-labelledby="findings-heading">
+          <h2 id="findings-heading" className="text-3xl md:text-[2.5rem]">
             How we report what we find
           </h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {/* The status colour is a 3px edge and a dot, with the grade spelled
+              out beside it, so it never rests on colour alone (§49). */}
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
             {FINDINGS.map((finding) => (
-              <div key={finding.grade} className={`rounded-lg border p-5 ${finding.className}`}>
+              <div
+                key={finding.grade}
+                className={`rounded-lg border border-border border-t-[3px] bg-card p-6 ${finding.className}`}
+              >
                 <div className="flex items-center gap-2">
                   <span className={`size-2.5 rounded-full ${finding.dot}`} aria-hidden="true" />
-                  <p className="text-sm font-semibold uppercase tracking-wide">{finding.grade}</p>
+                  <p className="text-sm font-medium">{finding.grade}</p>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-semibold">{finding.heading}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{finding.body}</p>
+                <h3 className="mt-4 text-xl">{finding.heading}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
+                  {finding.body}
+                </p>
               </div>
             ))}
           </div>
-          <p className="mt-6 max-w-3xl text-muted-foreground">
+          <p className="lede mt-8">
             We don't manufacture urgency. A garage that finds four red items on every car is telling
             you about its business model, not your car.
           </p>
         </section>
 
-        <section className="border-t border-border bg-secondary/30">
+        <section className="border-t border-border bg-secondary">
           <div className="shell section-y">
-            <h2 className="font-display text-2xl md:text-3xl">Choose a check</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="text-3xl md:text-[2.5rem]">Choose a check</h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {checks.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}
@@ -98,9 +102,9 @@ function ChecksPage() {
         </section>
 
         <section className="shell section-y">
-          <div className="rounded-lg border border-border p-6 lg:p-8">
-            <h2 className="font-display text-2xl">Failed your MOT?</h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">
+          <div className="rounded-lg border border-border border-t-[3px] border-t-brass p-7 lg:p-10">
+            <h2 className="text-2xl md:text-[2rem]">Failed your MOT?</h2>
+            <p className="lede mt-4">
               Send us a photo of the failure sheet and we'll quote for putting it right. Most
               mechanical failures and advisories are work we do ourselves; anything needing a
               specialist we arrange through our partner network.

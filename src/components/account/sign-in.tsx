@@ -59,7 +59,7 @@ export function SignIn({ returnTo, intro }: { returnTo: string; intro?: string }
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 w-full rounded-md border border-border bg-background px-3 py-2 text-base"
+                className="mt-2 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-base"
               />
             )}
           </Field>
@@ -84,7 +84,7 @@ export function SignIn({ returnTo, intro }: { returnTo: string; intro?: string }
                 maxLength={6}
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                className="mt-2 w-full rounded-md border border-border bg-background px-3 py-2 text-center font-mono text-2xl tracking-[0.4em]"
+                className="mt-2 w-full min-h-12 rounded-md border border-input bg-background px-4 py-2.5 text-center font-mono text-2xl tracking-[0.4em]"
               />
             )}
           </Field>
