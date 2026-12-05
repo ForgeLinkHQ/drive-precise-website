@@ -76,7 +76,7 @@ export function SiteHeader() {
             the menu already carry these, and a second strip eats the fold.
             Navy, so the page opens on the brand colour before the hero has
             even started. */}
-        <div className="hidden bg-deep text-deep-muted lg:block">
+        <div className="on-deep hidden bg-deep text-deep-muted lg:block">
           <div className="shell flex h-9 items-center justify-between text-[13px]">
             <p>
               Mobile BMW specialist covering{" "}
